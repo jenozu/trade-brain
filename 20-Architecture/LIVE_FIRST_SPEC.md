@@ -6,14 +6,14 @@ updated: 2026-12-11
 confidence: hypothesis
 tags: [nq, live-first]
 ---
-# NQ Live Trading Assistant — Live First v1.1
+# NQ Live Trading Assistant — Live First v1.2
 **Master product and engineering specification | 11 December 2026 | Proposed baseline**
 
 ## 1. Purpose and scope
 Replace the manual screenshot → ChatGPT analysis → chart markup workflow with a continuously updated, read-only NQ assistant. The user remains responsible for every trade. Prioritize current-market forward observation over multi-year strategy optimization. Preserve all existing backtesting code, tests, archives and research branches; do not promote unvalidated research rules. No order submission, modification, cancellation or automated position management. No claim of profitability or calibrated probabilities.
 
 ## 2. Architecture and ownership
-ProjectX market data → Python candle store and deterministic strategy engine → versioned market-state snapshot → dashboard, local chart import and optional Telegram. Host the engine on the existing VPS if operationally suitable; browser chart integration runs locally. The dashboard must remain usable even if chart integration fails.
+ProjectX market data → Python candle store and deterministic strategy engine → versioned market-state snapshot → dashboard, local chart import and optional Telegram. Run the engine, backend, dashboard and permitted session storage on the user's personal computer (32 GB RAM); no VPS currently exists. Default to loopback-only access. Browser chart integration runs locally. See [local-first deployment decision](../30-Decisions/Local%20First%20Deployment.md). The dashboard must remain usable even if chart integration fails.
 
 | Repository | Responsibility |
 |---|---|
@@ -77,5 +77,8 @@ Acceptance: no lookahead; no entry-valid on incomplete/stale bars; no arbitrary 
 ## 8. Trading Coach, Market Replay and Session Review (v1.1 addition)
 User approved this module on 2026-12-11. See [detailed module specification](Trading%20Coach%20and%20Session%20Review.md). Implement in trade-alerts. Start permitted candle and as-of snapshot recording during live data integration, not after the dashboard is finished. Add educational mode, blind causal replay, manual journal/CSV execution import, deterministic review metrics and optional evidence-grounded coaching. Review decision quality rather than P&L alone. Verify retention and privacy permissions; optional read-only execution history requires separate authorization. No automated orders or expansion of topstep scope.
 
-## 9. References and open decisions
-Repository sources reviewed in this conversation: https://github.com/jenozu/trade-alerts/blob/main/REPOSITORY_STATE.md ; https://github.com/jenozu/trade-alerts/blob/main/docs/LIVE_EXECUTION_ASSISTANT_ROADMAP.md ; https://github.com/jenozu/topstep ; https://github.com/jenozu/trade-brain . Existing source excerpts were inspected, not executed. Current API connectivity, original Pine parity, chart compatibility, VPS readiness and expanded extension permission remain unverified. Dashboard framework, precise schema, zone ranking, refresh end time and delivery transport are proposed or open. No repository changes are made by this specification.
+## 9. Local-first deployment (v1.2 addition)
+The user no longer has the former VPS. Do not instruct them to use SSH, /docker/trade-alerts or systemd for current setup. Confirm local OS, shell, repository checkout, Python environment and secure credential availability first. Provide native local commands, a simple start/stop workflow and restart recovery. Existing VPS scripts remain historical/optional. Keep data services on loopback, monitor disk and memory, and mark feed gaps after sleep/shutdown. Consider hosting later only if needed and permitted; no VPS purchase is required for initial development.
+
+## 10. References and open decisions
+Repository sources reviewed in this conversation: https://github.com/jenozu/trade-alerts/blob/main/REPOSITORY_STATE.md ; https://github.com/jenozu/trade-alerts/blob/main/docs/LIVE_EXECUTION_ASSISTANT_ROADMAP.md ; https://github.com/jenozu/topstep ; https://github.com/jenozu/trade-brain . Existing source excerpts were inspected, not executed. Current API connectivity, original Pine parity, chart compatibility, local environment readiness and expanded extension permission remain unverified. Dashboard framework, precise schema, zone ranking, refresh end time and delivery transport are proposed or open. No repository changes are made by this specification.
