@@ -6,7 +6,7 @@ updated: 2026-12-11
 confidence: hypothesis
 tags: [nq, live-first]
 ---
-# NQ Live Trading Assistant — Live First v1.0
+# NQ Live Trading Assistant — Live First v1.1
 **Master product and engineering specification | 11 December 2026 | Proposed baseline**
 
 ## 1. Purpose and scope
@@ -17,7 +17,7 @@ ProjectX market data → Python candle store and deterministic strategy engine �
 
 | Repository | Responsibility |
 |---|---|
-| jenozu/trade-alerts | Data, strategy calculations, state machine, dashboard, snapshot contract, logging and alerts |
+| jenozu/trade-alerts | Data, strategy calculations, state machine, dashboard, snapshot contract, logging, alerts, session recording, replay and educational coaching |
 | jenozu/topstep | Drawing-only Chrome extension; compatibility tests and local import |
 | jenozu/trade-brain | Durable strategy requirements, decisions, provenance and unresolved conflicts |
 | jenozu/trading | Existing companion playbook; retain, no immediate migration |
@@ -74,5 +74,8 @@ A. Audit current main, rules, open PRs, schemas, tests and existing live orchest
 
 Acceptance: no lookahead; no entry-valid on incomplete/stale bars; no arbitrary targets; no duplicate drawings or alerts; no order actions; no secrets in logs; recovery after restart; visible freshness; tests and reproducible evidence for each milestone. Preserve existing research behavior and use opt-in live changes. Do not run expensive remote experiments without explicit authorization.
 
-## 8. References and open decisions
+## 8. Trading Coach, Market Replay and Session Review (v1.1 addition)
+User approved this module on 2026-12-11. See [detailed module specification](Trading%20Coach%20and%20Session%20Review.md). Implement in trade-alerts. Start permitted candle and as-of snapshot recording during live data integration, not after the dashboard is finished. Add educational mode, blind causal replay, manual journal/CSV execution import, deterministic review metrics and optional evidence-grounded coaching. Review decision quality rather than P&L alone. Verify retention and privacy permissions; optional read-only execution history requires separate authorization. No automated orders or expansion of topstep scope.
+
+## 9. References and open decisions
 Repository sources reviewed in this conversation: https://github.com/jenozu/trade-alerts/blob/main/REPOSITORY_STATE.md ; https://github.com/jenozu/trade-alerts/blob/main/docs/LIVE_EXECUTION_ASSISTANT_ROADMAP.md ; https://github.com/jenozu/topstep ; https://github.com/jenozu/trade-brain . Existing source excerpts were inspected, not executed. Current API connectivity, original Pine parity, chart compatibility, VPS readiness and expanded extension permission remain unverified. Dashboard framework, precise schema, zone ranking, refresh end time and delivery transport are proposed or open. No repository changes are made by this specification.
