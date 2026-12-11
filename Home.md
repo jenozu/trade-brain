@@ -2,6 +2,13 @@
 
 Persistent knowledge base for the NQ trading research and alert system.
 
+## Current development priority — Live First
+
+- [Master specification v1.0](20-Architecture/LIVE_FIRST_SPEC.md)
+- [Agent handoff and repository prompts](70-Project-State/Live%20First%20Agent%20Handoff.md)
+
+Prioritize live ProjectX analysis and chart visualization; preserve historical research. See specification for open decisions and validation gates.
+
 ## Core Strategy
 
 - [[Premarket Breakout]]
