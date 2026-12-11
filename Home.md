@@ -4,8 +4,9 @@ Persistent knowledge base for the NQ trading research and alert system.
 
 ## Current development priority — Live First
 
-- [Master specification v1.2](20-Architecture/LIVE_FIRST_SPEC.md)
+- [Master specification v1.3](20-Architecture/LIVE_FIRST_SPEC.md)
 - [Trading Coach, Market Replay and Session Review](20-Architecture/Trading%20Coach%20and%20Session%20Review.md)
+- [MNQ primary instrument decision](30-Decisions/MNQ%20Primary%20Instrument.md)
 - [Local-first deployment decision](30-Decisions/Local%20First%20Deployment.md)
 - [Agent handoff and repository prompts](70-Project-State/Live%20First%20Agent%20Handoff.md)
 
