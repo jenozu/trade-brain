@@ -4,13 +4,13 @@ status: active
 created: 2026-12-11
 updated: 2026-12-11
 confidence: hypothesis
-tags: [nq, live-first]
+tags: [mnq, nq, live-first]
 ---
-# NQ Live Trading Assistant — Live First v1.2
+# MNQ Live Trading Assistant — Live First v1.3
 **Master product and engineering specification | 11 December 2026 | Proposed baseline**
 
 ## 1. Purpose and scope
-Replace the manual screenshot → ChatGPT analysis → chart markup workflow with a continuously updated, read-only NQ assistant. The user remains responsible for every trade. Prioritize current-market forward observation over multi-year strategy optimization. Preserve all existing backtesting code, tests, archives and research branches; do not promote unvalidated research rules. No order submission, modification, cancellation or automated position management. No claim of profitability or calibrated probabilities.
+Replace the manual screenshot → ChatGPT analysis → chart markup workflow with a continuously updated, read-only MNQ assistant. The user remains responsible for every trade. Prioritize current-market forward observation over multi-year strategy optimization. Preserve all existing backtesting code, tests, archives and research branches; do not promote unvalidated research rules. No order submission, modification, cancellation or automated position management. No claim of profitability or calibrated probabilities.
 
 ## 2. Architecture and ownership
 ProjectX market data → Python candle store and deterministic strategy engine → versioned market-state snapshot → dashboard, local chart import and optional Telegram. Run the engine, backend, dashboard and permitted session storage on the user's personal computer (32 GB RAM); no VPS currently exists. Default to loopback-only access. Browser chart integration runs locally. See [local-first deployment decision](../30-Decisions/Local%20First%20Deployment.md). The dashboard must remain usable even if chart integration fails.
@@ -34,7 +34,7 @@ SNR panel: large signed current-timeframe value, simultaneous 1m/5m/15m/30m/1h/4
 
 Illustrative layout (not live data):
 ```
-NQ | 09:28 ET | FEED HEALTHY | WAIT FOR RETEST
+MNQ | 09:28 ET | FEED HEALTHY | WAIT FOR RETEST
 ------------------------------------------------
 CHART / LEVELS              SNR 1m  -4.00
 PDH / PMH / FVG             5m -2.64 | 15m -1.56
@@ -51,7 +51,7 @@ Maintain higher-timeframe context separately from lower-timeframe momentum. CHoC
 
 Reversal sequence: liquidity reached → sweep → opposite displacement → MSS → retest holds → entry valid. Continuation: level reached → displacement break → acceptance → retest holds → micro BOS → entry valid. Audit these existing rules against current user strategy before changing them. WAIT when confirmation is absent; INVALIDATED when structural thesis fails. A confirmed setup is not an executed trade. Do not infer fills or positions from price alone.
 
-Targets: derive from meaningful market zones, ranked by direction, proximity, structural relevance and obstacles. Return zero to four targets as justified; no mandatory 25/50/75/100-point spacing or 100-point final target. Distinguish zone bounds, optional proposed execution price and larger liquidity objective. Structural stop beyond invalidation; flag excessive risk rather than forcing a stop to fit. Prior preference for stops below 45 points is a reviewable guideline, not a hard new rule. Round executable prices to 0.25 NQ ticks. Zone widths, offsets and ranking require explicit definitions and review.
+Targets: derive from meaningful market zones, ranked by direction, proximity, structural relevance and obstacles. Return zero to four targets as justified; no mandatory 25/50/75/100-point spacing or 100-point final target. Distinguish zone bounds, optional proposed execution price and larger liquidity objective. Structural stop beyond invalidation; flag excessive risk rather than forcing a stop to fit. Prior preference for stops below 45 points is a reviewable guideline, not a hard new rule. Round executable prices to 0.25 MNQ ticks. Zone widths, offsets and ranking require explicit definitions and review.
 
 SNR: proposed parity reference from earlier discussion is (close[t] − close[t−14]) / ATR(14), signed, with bullish > +1.25 and bearish < −1.25; exact Pine version, smoothing, warmup and indexing must be recovered and verified before adoption. Preserve any existing unsigned efficiency metric separately. Additional strength bands (e.g. |SNR| ≥ 3) are display proposals, not validated thresholds. SNR supports confirmation and management context; never independently triggers entry, exit or stop movement. Strong readings can occur at exhaustion.
 
@@ -70,7 +70,7 @@ Chart integration: current documented permission covers local horizontal drawing
 Telegram: optional concise WATCH/READY/ENTRY VALID/INVALIDATED and target-reached notifications, deduplicated by scenario and event; stale warning takes priority. Do not imply execution. AI may summarize deterministic facts but cannot invent or change numeric levels.
 
 ## 7. Delivery and acceptance
-A. Audit current main, rules, open PRs, schemas, tests and existing live orchestration; record conflicts and baseline. B. Prove read-only API auth, correct active NQ contract, warmup and fresh completed candles; test reconnect and stale behavior. C. Verify SNR parity against original Pine with identical candles and warmup; test sign, threshold, zero ATR and missing values. D. Build continuous state/plan refresh and dashboard; demonstrate 09:25/09:28 updates, both scenario paths and invalidation; preserve prior snapshots. E. Complete chart diagnostic and local import with synthetic fixture; test idempotence and ownership. F. Run shadow/paper sessions, compare automated vs manual analysis and log latency, false/missed confirmations, target touches, MFE/MAE where defined. Proposed initial observation period: 20 sessions, not proof of edge. G. Review approved automatic chart delivery only after scope clearance. Historical research and Rust optimization deferred; profile only if measured live bottlenecks warrant it.
+A. Audit current main, rules, open PRs, schemas, tests and existing live orchestration; record conflicts and baseline. B. Prove read-only API auth, correct active MNQ contract, warmup and fresh completed candles; test reconnect and stale behavior. C. Verify SNR parity against original Pine with identical candles and warmup; test sign, threshold, zero ATR and missing values. D. Build continuous state/plan refresh and dashboard; demonstrate 09:25/09:28 updates, both scenario paths and invalidation; preserve prior snapshots. E. Complete chart diagnostic and local import with synthetic fixture; test idempotence and ownership. F. Run shadow/paper sessions, compare automated vs manual analysis and log latency, false/missed confirmations, target touches, MFE/MAE where defined. Proposed initial observation period: 20 sessions, not proof of edge. G. Review approved automatic chart delivery only after scope clearance. Historical research and Rust optimization deferred; profile only if measured live bottlenecks warrant it.
 
 Acceptance: no lookahead; no entry-valid on incomplete/stale bars; no arbitrary targets; no duplicate drawings or alerts; no order actions; no secrets in logs; recovery after restart; visible freshness; tests and reproducible evidence for each milestone. Preserve existing research behavior and use opt-in live changes. Do not run expensive remote experiments without explicit authorization.
 
@@ -80,5 +80,8 @@ User approved this module on 2026-12-11. See [detailed module specification](Tra
 ## 9. Local-first deployment (v1.2 addition)
 The user no longer has the former VPS. Do not instruct them to use SSH, /docker/trade-alerts or systemd for current setup. Confirm local OS, shell, repository checkout, Python environment and secure credential availability first. Provide native local commands, a simple start/stop workflow and restart recovery. Existing VPS scripts remain historical/optional. Keep data services on loopback, monitor disk and memory, and mark feed gaps after sleep/shutdown. Consider hosting later only if needed and permitted; no VPS purchase is required for initial development.
 
-## 10. References and open decisions
+## 10. Primary instrument — MNQ (v1.3 addition)
+The user trades MNQ, not NQ. Default all live data, charting, analysis, fixtures, replay and review to the exact MNQ contract. Preserve the existing MNQ default if present; supersede earlier NQ-only instructions. MNQ tick size 0.25, USD 2/point and USD 0.50/tick; verify contract metadata before financial calculations. NQ is a distinct instrument and may only be used as explicitly labeled optional context. Do not silently substitute its candles or volume. Historical research instrument provenance remains unverified; preserve archived results and audit actual contract IDs and multipliers before interpreting them. See [MNQ primary instrument decision](../30-Decisions/MNQ%20Primary%20Instrument.md).
+
+## 11. References and open decisions
 Repository sources reviewed in this conversation: https://github.com/jenozu/trade-alerts/blob/main/REPOSITORY_STATE.md ; https://github.com/jenozu/trade-alerts/blob/main/docs/LIVE_EXECUTION_ASSISTANT_ROADMAP.md ; https://github.com/jenozu/topstep ; https://github.com/jenozu/trade-brain . Existing source excerpts were inspected, not executed. Current API connectivity, original Pine parity, chart compatibility, local environment readiness and expanded extension permission remain unverified. Dashboard framework, precise schema, zone ranking, refresh end time and delivery transport are proposed or open. No repository changes are made by this specification.
