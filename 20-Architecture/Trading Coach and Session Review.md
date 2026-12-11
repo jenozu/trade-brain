@@ -10,6 +10,9 @@ tags: [nq, live-first, education, replay]
 
 Companion to [Live First master specification](LIVE_FIRST_SPEC.md). User approved the educational module on 2026-12-11. Requirements are not evidence of implementation or trading edge.
 
+## Instrument requirement
+MNQ is the primary instrument per [MNQ primary instrument decision](../30-Decisions/MNQ%20Primary%20Instrument.md). Match actual execution contract to recorded candles and calculate risk/P&L using the actual instrument multiplier; never substitute NQ data silently.
+
 ## Purpose and ownership
 Implement in jenozu/trade-alerts, not a separate application. Help the user become an independent trader by explaining market evidence, reviewing decisions and enabling blind practice. TradeBrain preserves requirements; topstep remains drawing-only. No order execution, modification, cancellation or automatic position management.
 
