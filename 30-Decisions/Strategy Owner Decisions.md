@@ -1,0 +1,27 @@
+---
+type: decision
+status: active
+created: 2026-12-15
+updated: 2026-12-15
+confidence: observed
+tags: [mnq, live-first]
+---
+# Strategy Owner Decisions
+
+All 29 D-items in [audit owner worksheet](https://github.com/jenozu/trade-alerts/blob/3f31489a64632961821602c8b4c231096d5f0b1c/docs/audit/STRATEGY_OWNER_DECISIONS.md) are pending explicit approval unless a later recorded owner decision supersedes a specific item. This index does not approve the recommendations. Baseline session windows and original signed SNR classification are supplied/confirmed; open questions concern live use and exact policy, not a license to change them.
+
+| IDs | Decisions required |
+|---|---|
+| D01–03 | Entry vs observation window (09:30–10:30 legacy; 09:25–11:00 companion; 11:30 observation proposed), HTF hierarchy, two families vs extra VWAP/ORB |
+| D04–07 | Meaningful level precedence, swing widths/close buffer, sweep/reclaim/expiry, displacement and volume definitions |
+| D08–10 | Ordered reversal and continuation confirmation, distinct micro BOS, displacement-created FVG/OB linkage, IFVG/OB lifecycle and retest |
+| D11–14 | Stable scenario identity/rank, confluence vs vetoes, states/expiry, stop touches vs thesis invalidation |
+| D15–17 | Stop cap 25 vs legacy 35 vs 45 guideline; buffer/zone-edge risk; zero–four structural targets, room/R and obstacle handling |
+| D18–20 | Session/calendar/OR choices, signed SNR alignment role and parity, exchange-aligned aggregation and same-contract warmup |
+| D21–24 | Manual BE/partial/runner management, excursion horizon, practice assumptions, journal/CSV matching |
+| D25–27 | Chart scope/visibility, delivery/AI permission, latency and shadow acceptance thresholds |
+| D28–29 | Strict internal entry-zone location vs confluence, no-man's-land, HTF supply/demand and OB qualification |
+
+Additional PR38 decisions: independent significance producer/selection threshold, swing timeframe/age/lifecycle and ranking; partial/shortened session extrema, full approved closure calendar and expiry; empty-minute omission authority; off-session display. P04: validate context-only projection, explicit local import/refresh and scoped approval before automatic delivery. P02 legacy A/B and dedicated mock-browser checks resolve or explicitly defer. Retention permission separate; actual recording disabled. Never interpret implementation or synthetic pass as approval.
+
+Owner/coordinator records answer, rationale, scope, affected requirements, evidence, decision date, implementation ref and acceptance fixture; retain historical alternative and explicit defer/reject. No unauthorized changes to legacy strategy/backtests. See [[Live First Strategy Framework]], [[Known Issues]], [[Live First Development Roadmap]].
