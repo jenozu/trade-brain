@@ -1,6 +1,6 @@
 ---
 type: decision
-status: active
+status: superseded
 created: 2026-09-02
 updated: 2026-12-15
 confidence: validated
@@ -12,7 +12,7 @@ tags:
 
 # Validated Decisions
 
-> Historical research baseline (September 2026). The configuration and tested behavior below are preserved, not automatically approved Live First entry or risk policy. See [[Live First Strategy Framework]], [[Strategy Owner Decisions]] and [[Current System State]] for current requirements, conflicts and status.
+> Historical research baseline (September 2026). This note is superseded as an operational Live First authority; the historical configuration, decisions and test evidence remain preserved, and confirmed baseline rules are not revoked. All references to current implementation or instructions below refer to the September snapshot only, not current active metadata or operating instructions. See [[Live First Strategy Framework]], [[Strategy Owner Decisions]] and [[Current System State]] for current requirements, conflicts and status.
 
 ## Purpose
 
