@@ -8,7 +8,7 @@ tags: [mnq, live-first]
 ---
 # Strategy Owner Decisions
 
-The 29 original D-items are retained in [audit owner worksheet](https://github.com/jenozu/trade-alerts/blob/3f31489a64632961821602c8b4c231096d5f0b1c/docs/audit/STRATEGY_OWNER_DECISIONS.md) ; remaining proposals require explicit approval unless superseded by a recorded decision. This index does not approve other recommendations.
+The 29 original D-items are retained in [audit owner worksheet](https://github.com/jenozu/trade-alerts/blob/3f31489a64632961821602c8b4c231096d5f0b1c/docs/audit/STRATEGY_OWNER_DECISIONS.md); remaining proposals require explicit approval unless superseded by a recorded decision. This index does not approve other recommendations.
 
 ## Already approved — do not reopen
 Coordinator confirmation 2026-12-15: original signed (Close - Close[14]) / Wilder ATR(14), strict ±1.25 directional thresholds and six timeframes; CME session-aligned 4h candles including shortened final session candles and compatible validation; same-contract pre-roll historical ATR initialization preserving data-integrity safeguards. The baseline session definitions are also confirmed. These approved SNR remediation priorities resolve the direction of the relevant portions of D19/D20; publication, numerical parity and acceptance evidence are still outstanding, not owner selection of the formula or correction direction. See [[Original Signed SNR]] and [[SNR Verification Findings]].
