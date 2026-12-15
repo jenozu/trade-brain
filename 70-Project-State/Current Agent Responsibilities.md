@@ -8,16 +8,16 @@ tags: [mnq, live-first]
 ---
 # Current Agent Responsibilities
 
-Responsibility map, not activation of new agents. Coordinator owns assignment authorization, branch ancestry, approvals, merge and release decisions.
+Responsibility map, not activation of new agents. [[MVP Release Milestones]] sets the premarket-first release priority. Coordinator owns assignment authorization, branch ancestry, approvals, merge and release decisions.
 
 | Workstream | Repository | Next handoff |
 |---|---|---|
 | Coordinator | all read; merges only by authority | Review PR37/38/Topstep checkpoints; approve exact next dependencies |
-| Data/Windows runtime | trade-alerts | Combined baseline, reconnect/gap/rollover and same-cutoff observation health |
+| Data/Windows runtime | trade-alerts | Combined baseline, reconnect/gap/rollover and same-cutoff observation health; after SNR closure prepare timestamped premarket workflow, implement only on coordinator-approved combined ref |
 | Signed SNR | trade-alerts | Publish 4h session alignment and same-contract ATR remediation checkpoint; reference parity |
 | Contextual levels / runtime | trade-alerts | PR38 module complete synthetic; runtime owner wires sidecar without altering canonical record |
 | Dashboard integration | trade-alerts | Retain context during warmup/updating, no actionable stale, verify latency |
-| Drawing extension | topstep | Complete P03 owner browser acceptance then separately approved P04/P05 |
+| Drawing extension | topstep | P03 owner desktop acceptance; separate P04 offline adapter/sync may proceed in parallel; live transport and P05 gated |
 | Strategy policy / independent audit | trade-alerts | Owner approves D decisions; audit re-verifies fixes and positive cases; no automatic activation |
 | Knowledge architect | trade-brain | Durable source/decision/status/handoff links, documentation only |
 | Storage/journal/analytics/replay/coach | trade-alerts | Substantial implementation; further advanced work deferred |

@@ -13,6 +13,10 @@ The 29 original D-items are retained in [audit owner worksheet](https://github.c
 ## Already approved — do not reopen
 Coordinator confirmation 2026-12-15: original signed (Close - Close[14]) / Wilder ATR(14), strict ±1.25 directional thresholds and six timeframes; CME session-aligned 4h candles including shortened final session candles and compatible validation; same-contract pre-roll historical ATR initialization preserving data-integrity safeguards. The baseline session definitions are also confirmed. These approved SNR remediation priorities resolve the direction of the relevant portions of D19/D20; publication, numerical parity and acceptance evidence are still outstanding, not owner selection of the formula or correction direction. See [[Original Signed SNR]] and [[SNR Verification Findings]].
 
+## Owner priority clarification — 2026-12-15
+
+The owner accepts premarket analysis taking roughly 11–15 seconds and wants analysis results and plotting under 30 seconds where possible. MVP1 is timestamped premarket preparation for manual trading; continuous entry-state monitoring and notifications may be deferred to MVP2, and review/recording/replay/journal/analytics/coach to MVP3. See [[MVP Release Milestones]]. This is a release-priority decision, not a change to strategy, market data freshness, approval scope or entry window. Proposed targets other than the expressed under-30s goal require verification; no approval of the Thanksgiving closure file or bounded historical gap policy is implied. Historical views cannot be exported as current or used to reauthorize stale chart mutations. Existing audit decisions remain unresolved unless explicitly approved.
+
 ## Remaining owner decisions (including unresolved portions of D19/D20)
 
 | IDs | Decisions required |

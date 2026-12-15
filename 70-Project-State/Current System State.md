@@ -10,6 +10,10 @@ tags: [mnq, live-first, project-state]
 
 **As of 2026-12-15: core candidate integrated in draft branches; NO-GO for live trading reliance.** Local Windows PC (32 GB RAM), exact MNQ, read-only ProjectX, loopback dashboard, manual execution only. September VPS and test counts below are historical, not startup instructions. [[Repository and Branch Registry]] records exact default heads and PR refs; [[Live First Development Roadmap]] governs current priority.
 
+## Current release priority — owner clarification 2026-12-15
+
+[[MVP Release Milestones]] is now the release-order authority. MVP1 premarket-first, MVP2 continuous live monitoring, MVP3 trading intelligence. The NO-GO status for live reliance is unchanged; a narrower timestamped premarket acceptance must be explicitly demonstrated. The component and hosted evidence table below records earlier checkpoints, not a claim that PR39/40 are accepted. No deadline overrides validation.
+
 ## Status vocabulary
 Planned = not started; In development = work underway; Implemented = code exists at named ref; Synthetic verification passed = tests at named ref passed (not live); Local verification passed = exact local environment evidence; Live acceptance passed = explicitly scoped actual observed acceptance; Integrated = components combined at named ref, not necessarily merged; Release-ready = all applicable gates accepted by owner; Blocked = missing prerequisite/evidence; Deferred = intentionally not current priority. Use multiple labels only when each is evidenced. Date and evidence class mandatory.
 

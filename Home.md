@@ -5,6 +5,7 @@ Central knowledge base for the MNQ Live Trading Assistant — Live First v1.3. U
 ## Start here — current authoritative state
 - [Current System State](70-Project-State/Current%20System%20State.md) — status vocabulary and CI evidence
 - [Repository and Branch Registry](70-Project-State/Repository%20and%20Branch%20Registry.md) — exact refs and PRs
+- [MVP Release Milestones](70-Project-State/MVP%20Release%20Milestones.md) — current owner-approved premarket-first priority; full roadmap preserved
 - [Live First Development Roadmap](70-Project-State/Live%20First%20Development%20Roadmap.md) — narrow core priority
 - [Known Issues](70-Project-State/Known%20Issues.md) — release blockers
 - [Current Agent Responsibilities](70-Project-State/Current%20Agent%20Responsibilities.md) and [Live First Agent Handoff](70-Project-State/Live%20First%20Agent%20Handoff.md)
