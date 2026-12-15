@@ -8,7 +8,12 @@ tags: [mnq, live-first]
 ---
 # Strategy Owner Decisions
 
-All 29 D-items in [audit owner worksheet](https://github.com/jenozu/trade-alerts/blob/3f31489a64632961821602c8b4c231096d5f0b1c/docs/audit/STRATEGY_OWNER_DECISIONS.md) are pending explicit approval unless a later recorded owner decision supersedes a specific item. This index does not approve the recommendations. Baseline session windows and original signed SNR classification are supplied/confirmed; open questions concern live use and exact policy, not a license to change them.
+The 29 original D-items are retained in [audit owner worksheet](https://github.com/jenozu/trade-alerts/blob/3f31489a64632961821602c8b4c231096d5f0b1c/docs/audit/STRATEGY_OWNER_DECISIONS.md) ; remaining proposals require explicit approval unless superseded by a recorded decision. This index does not approve other recommendations.
+
+## Already approved — do not reopen
+Coordinator confirmation 2026-12-15: original signed (Close - Close[14]) / Wilder ATR(14), strict ±1.25 directional thresholds and six timeframes; CME session-aligned 4h candles including shortened final session candles and compatible validation; same-contract pre-roll historical ATR initialization preserving data-integrity safeguards. The baseline session definitions are also confirmed. These approved SNR remediation priorities resolve the direction of the relevant portions of D19/D20; publication, numerical parity and acceptance evidence are still outstanding, not owner selection of the formula or correction direction. See [[Original Signed SNR]] and [[SNR Verification Findings]].
+
+## Remaining owner decisions (including unresolved portions of D19/D20)
 
 | IDs | Decisions required |
 |---|---|
@@ -17,7 +22,7 @@ All 29 D-items in [audit owner worksheet](https://github.com/jenozu/trade-alerts
 | D08–10 | Ordered reversal and continuation confirmation, distinct micro BOS, displacement-created FVG/OB linkage, IFVG/OB lifecycle and retest |
 | D11–14 | Stable scenario identity/rank, confluence vs vetoes, states/expiry, stop touches vs thesis invalidation |
 | D15–17 | Stop cap 25 vs legacy 35 vs 45 guideline; buffer/zone-edge risk; zero–four structural targets, room/R and obstacle handling |
-| D18–20 | Session/calendar/OR choices, signed SNR alignment role and parity, exchange-aligned aggregation and same-contract warmup |
+| D18–20 (unresolved portions) | Session/calendar/OR choices beyond confirmed baseline, strategy role of alignment/slope and any remaining observation-start/calendar policy; approved SNR correction direction is not pending. Parity is a verification gate, not a policy choice. |
 | D21–24 | Manual BE/partial/runner management, excursion horizon, practice assumptions, journal/CSV matching |
 | D25–27 | Chart scope/visibility, delivery/AI permission, latency and shadow acceptance thresholds |
 | D28–29 | Strict internal entry-zone location vs confluence, no-man's-land, HTF supply/demand and OB qualification |
