@@ -13,7 +13,7 @@ Scope freeze 2026-12-15. Ordered by dependency, not a promise of completion. Do 
 | Stage | State | Exit evidence |
 |---|---|---|
 | 1 Reliable exact MNQ market data | Implemented candidate, synthetic pass, local observations reported | Combined Windows reconnect, gap repair, rollover, closure expiry, freshness fail closed |
-| 2 Original signed SNR | Implemented, synthetic pass; full parity blocked | Exchange-aligned 4h and same-contract ATR initialization, publish fixes and all-six numeric parity |
+| 2 Original signed SNR | Implemented, synthetic pass; full parity blocked | Already approved: CME-aligned 4h (including shortened final candles) and same-contract pre-roll ATR initialization; publish fixes and verify all six timeframes against [[SNR Verification Findings]] |
 | 3 Independent contextual levels | Implemented adapter/module + synthetic pass, runtime blocked | Actual observation feed at same cutoff, atomic sidecar, valid levels while SNR warmup, missing/stale tests |
 | 4 Local dashboard | Integrated candidate PR37, PR38 display fixture pass | Runtime real contextual presentation, latency, stale/action/export safety, Windows acceptance |
 | 5 TopstepX horizontal plotting | P02 owner live accepted; P03 implemented & synthetic pass | P03 browser acceptance; P04 approved context-only transport/projection, stable IDs, exact contract, owned only |
