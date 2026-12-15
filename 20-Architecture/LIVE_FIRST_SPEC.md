@@ -2,11 +2,13 @@
 type: architecture
 status: active
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-15
 confidence: hypothesis
 tags: [mnq, nq, live-first]
 ---
 # MNQ Live Trading Assistant — Live First v1.3
+
+> Status notice (2026-12-15): original December 11 product baseline below is preserved. Implementation assertions, parity and chart-permission statements in the original text are historical as of that date. For current evidence and unresolved gates see [[Current System State]], [[Original Signed SNR]], [[SNR Verification Findings]], [[Independent Contextual Levels]], [[TopstepX Integration Status]] and [[Strategy Owner Decisions]]. No new policy is approved by this notice.
 **Master product and engineering specification | 11 December 2026 | Proposed baseline**
 
 ## 1. Purpose and scope
