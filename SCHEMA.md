@@ -86,8 +86,11 @@ Do not create permanent notes for:
 
 The brain is supporting knowledge, not implementation truth.
 
-For implemented behavior, prefer the current `jenozu/trade-alerts` `main` branch, source code, tests, and configuration. If the vault and implementation disagree, identify the conflict and investigate it. Do not silently overwrite either interpretation.
+For implemented behavior, prefer exact-ref `jenozu/trade-alerts` or `jenozu/topstep` source, tests and configuration. Default branch, open draft and local-only work are distinct. If the vault and implementation disagree, identify the conflict and investigate it. Do not silently overwrite either interpretation.
 
 ## Retrieval rule
 
 Do not load the entire vault into context. Search first, open the smallest set of relevant notes, and follow `[[wikilinks]]` only when additional context is needed.
+
+## Development evidence (2026-12-15)
+Frontmatter status is the note lifecycle, not component release status. Use the explicit development vocabulary in [[Current System State]] in the body. Every checkpoint needs observation date, repository, branch, PR, exact SHA and evidence class (reported, independently queried CI, local or live acceptance). Preserve superseded notes with historical banners or archived sections; do not promote proposals to approved policy. See [[Live First Agent Handoff]] for the update protocol.
