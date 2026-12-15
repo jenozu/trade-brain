@@ -2,11 +2,13 @@
 type: architecture
 status: active
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-15
 confidence: hypothesis
 tags: [nq, live-first, education, replay]
 ---
 # Trading Coach, Market Replay and Session Review
+
+> 2026-12-15 status notice: requirements preserved below. Storage/journal/analytics merged individually; replay/coach/dashboard feature work exists on draft branches and combined candidate. Further advanced work deferred; provider recording remains disabled. See [[Current System State]] and [[Live First Development Roadmap]].
 
 Companion to [Live First master specification](LIVE_FIRST_SPEC.md). User approved the educational module on 2026-12-11. Requirements are not evidence of implementation or trading edge.
 
