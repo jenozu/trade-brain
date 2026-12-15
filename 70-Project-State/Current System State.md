@@ -2,6 +2,43 @@
 type: project-state
 status: active
 created: 2026-09-02
+updated: 2026-12-15
+confidence: observed
+tags: [mnq, live-first, project-state]
+---
+# Current System State
+
+**As of 2026-12-15: core candidate integrated in draft branches; NO-GO for live trading reliance.** Local Windows PC (32 GB RAM), exact MNQ, read-only ProjectX, loopback dashboard, manual execution only. September VPS and test counts below are historical, not startup instructions. [[Repository and Branch Registry]] records exact default heads and PR refs; [[Live First Development Roadmap]] governs current priority.
+
+## Status vocabulary
+Planned = not started; In development = work underway; Implemented = code exists at named ref; Synthetic verification passed = tests at named ref passed (not live); Local verification passed = exact local environment evidence; Live acceptance passed = explicitly scoped actual observed acceptance; Integrated = components combined at named ref, not necessarily merged; Release-ready = all applicable gates accepted by owner; Blocked = missing prerequisite/evidence; Deferred = intentionally not current priority. Use multiple labels only when each is evidenced. Date and evidence class mandatory.
+
+| Component | Current status |
+|---|---|
+| Main | PR22/23 specification/contracts and PR29–31 storage/journal/analytics merged; other listed components draft |
+| PR37 core | Integrated candidate; Synthetic verification passed at 6c89036d588ed687855ccd410a5e486c4ebafdb4; no main merge or combined live acceptance |
+| PR38 | Implemented independent calculator, sidecar and dashboard; Synthetic verification passed at 12f9a183d0bd6485d4fa9e69c7acc7e9343a533d; runtime wiring Blocked |
+| PR36 | Windows/feed fixes Implemented; reported local and limited read-only live observations; hosted integration failed at own head; combined acceptance pending |
+| Signed SNR | Implemented, synthetic pass; reported partial numerical agreement, 15m/4h corrections Blocked |
+| Topstep | P01/P02 scoped owner-reported Live acceptance passed; P03 Implemented and synthetic pass; P03 browser, P04/P05 Blocked |
+| Review capabilities | Storage/journal/analytics merged individually; replay/coach/feature integration in draft; further work Deferred |
+| Release | Blocked; audit NO-GO remains until independent re-verification and owner acceptance |
+
+## Exact hosted evidence independently queried 2026-12-15
+PR37 pull_request workflows all 11 completed success: Dashboard Feature Integration [49448997827](https://github.com/jenozu/trade-alerts/actions/runs/49448997827), Trading Coach [49448997868](https://github.com/jenozu/trade-alerts/actions/runs/49448997868), Live Dashboard [49448997839](https://github.com/jenozu/trade-alerts/actions/runs/49448997839), Session Storage [49448997810](https://github.com/jenozu/trade-alerts/actions/runs/49448997810), Performance Analytics [49448997931](https://github.com/jenozu/trade-alerts/actions/runs/49448997931), Analysis Engine [49448997906](https://github.com/jenozu/trade-alerts/actions/runs/49448997906), Barchart repairs [49448997936](https://github.com/jenozu/trade-alerts/actions/runs/49448997936), Data Contracts [49448997884](https://github.com/jenozu/trade-alerts/actions/runs/49448997884), Trading Journal [49448997915](https://github.com/jenozu/trade-alerts/actions/runs/49448997915), Signed SNR [49448997843](https://github.com/jenozu/trade-alerts/actions/runs/49448997843), Integrated Application [49448997934](https://github.com/jenozu/trade-alerts/actions/runs/49448997934).
+
+PR38 all five completed success: Live Dashboard [49479909260](https://github.com/jenozu/trade-alerts/actions/runs/49479909260), Dashboard Features [49479909242](https://github.com/jenozu/trade-alerts/actions/runs/49479909242), Contextual Publication [49479909252](https://github.com/jenozu/trade-alerts/actions/runs/49479909252), Independent Chart Levels [49479909148](https://github.com/jenozu/trade-alerts/actions/runs/49479909148), Integrated Application [49479909188](https://github.com/jenozu/trade-alerts/actions/runs/49479909188). No push runs returned for PR37/38. These are workflow conclusions, not individual test counts or live validation. No tests executed by documentation agent. Topstep and PR36 evidence in their status notes.
+
+## Read next
+[[Known Issues]], [[Windows Local Acceptance]], [[SNR Verification Findings]], [[Independent Contextual Levels]], [[TopstepX Integration Status]], [[Strategy Owner Decisions]], [[Live First Agent Handoff]]. Canonical implementation evidence is code/tests/config at exact ref, with default vs draft explicit. Never change strategy on the basis of passing tests alone.
+
+## Historical snapshot — superseded operational baseline (2026-09-02)
+The following original note body is preserved verbatim as historical research context; no claim that its status or deployment remains current.
+
+---
+type: project-state
+status: active
+created: 2026-09-02
 updated: 2026-09-02
 confidence: observed
 tags:
