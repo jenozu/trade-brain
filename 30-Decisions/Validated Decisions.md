@@ -2,7 +2,7 @@
 type: decision
 status: active
 created: 2026-09-02
-updated: 2026-09-03
+updated: 2026-12-15
 confidence: validated
 tags:
   - decisions
@@ -11,6 +11,8 @@ tags:
 ---
 
 # Validated Decisions
+
+> Historical research baseline (September 2026). The configuration and tested behavior below are preserved, not automatically approved Live First entry or risk policy. See [[Live First Strategy Framework]], [[Strategy Owner Decisions]] and [[Current System State]] for current requirements, conflicts and status.
 
 ## Purpose
 
