@@ -2,6 +2,32 @@
 type: project-state
 status: active
 created: 2026-12-11
+updated: 2026-12-15
+confidence: observed
+tags: [mnq, live-first]
+---
+# Live First Agent Handoff
+
+Start here for a fresh GPT/Claude conversation. Read only relevant notes: [[Current System State]], [[Repository and Branch Registry]], [[Live First Development Roadmap]], [[Known Issues]], [[Current Agent Responsibilities]] and the [master specification](../20-Architecture/LIVE_FIRST_SPEC.md). Read task-specific strategy/architecture note and linked implementation handoff at exact ref. Default branch and draft candidates are different; no merge or release authority unless explicitly assigned.
+
+## Handoff to coordinator
+PR37 6c89036d588ed687855ccd410a5e486c4ebafdb4: 11 hosted workflows passed; PR38 12f9a183d0bd6485d4fa9e69c7acc7e9343a533d: five passed, runtime wiring still open. Topstep draft #1 1aaac118822fe7d3e6151ded37d6d89966fdc868: push/PR synthetic workflow passed, P03 browser acceptance outstanding. Data/SNR corrections first; then contextual runtime, dashboard and P04/P05 after scoped acceptance. No automatic trade actions. Owner strategy worksheet remains pending, provider recording disabled. See focused notes for evidence and limitations.
+
+## Repeatable handoff protocol
+1. Publish only assigned repository changes on dedicated branch; identify base ref/SHA and dependencies; no unapproved merge.
+2. Record branch, PR, exact final SHA, default/draft/local distinction; recheck head at handoff.
+3. Query actual CI run/job conclusions at exact SHA, note date and evidence class; local/synthetic/live separate. Report failures, skips, untested gates.
+4. Record approved decisions with owner, date and scope; document conflicts, dependencies, limitations and proposed next acceptance. Keep raw logs/debugging in implementation repo, private provider data/secrets outside GitHub.
+5. Update relevant Trade Brain project-state note(s), registry, blockers and roadmap; preserve historical notes; link exact source instead of duplicating technical logs.
+6. Provide concise next-agent prompt: role, repo, exact base, allowed scope, required reading, acceptance, unresolved gates, owner authority. Ask coordinator to verify and authorize next assignment; don't self-activate.
+
+Example fresh prompt: “You own [specific workstream] in [repo]. Read Trade Brain Home and [focused note], verify current head against [branch/PR/SHA] and actual CI. Preserve exact MNQ, causal data and manual-only scope. Implement only assigned work, report blockers and update Trade Brain after publication. Do not merge.”
+
+## Historical 2026-12-11 prompts (preserved, not current implementation instructions)
+---
+type: project-state
+status: active
+created: 2026-12-11
 updated: 2026-12-11
 confidence: observed
 tags: [nq, live-first]
