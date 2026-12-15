@@ -19,7 +19,7 @@ Planned = not started; In development = work underway; Implemented = code exists
 | PR37 core | Integrated candidate; Synthetic verification passed at 6c89036d588ed687855ccd410a5e486c4ebafdb4; no main merge or combined live acceptance |
 | PR38 | Implemented independent calculator, sidecar and dashboard; Synthetic verification passed at 12f9a183d0bd6485d4fa9e69c7acc7e9343a533d; runtime wiring Blocked |
 | PR36 | Windows/feed fixes Implemented; reported local and limited read-only live observations; hosted integration failed at own head; combined acceptance pending |
-| Signed SNR | Implemented, synthetic pass; reported partial numerical agreement, 15m/4h corrections Blocked |
+| Signed SNR | Implemented, synthetic pass; reported partial numerical agreement, approved remediation direction; publication and 15m/4h parity verification Blocked |
 | Topstep | P01/P02 scoped owner-reported Live acceptance passed; P03 Implemented and synthetic pass; P03 browser, P04/P05 Blocked |
 | Review capabilities | Storage/journal/analytics merged individually; replay/coach/feature integration in draft; further work Deferred |
 | Release | Blocked; audit NO-GO remains until independent re-verification and owner acceptance |
@@ -33,8 +33,10 @@ PR38 all five completed success: Live Dashboard [49479909260](https://github.com
 [[Known Issues]], [[Windows Local Acceptance]], [[SNR Verification Findings]], [[Independent Contextual Levels]], [[TopstepX Integration Status]], [[Strategy Owner Decisions]], [[Live First Agent Handoff]]. Canonical implementation evidence is code/tests/config at exact ref, with default vs draft explicit. Never change strategy on the basis of passing tests alone.
 
 ## Historical snapshot — superseded operational baseline (2026-09-02)
-The following original note body is preserved verbatim as historical research context; no claim that its status or deployment remains current.
 
+**ARCHIVED TRANSCRIPT ONLY — NOT ACTIVE METADATA OR OPERATING INSTRUCTIONS.** The quoted original note, including its former frontmatter, VPS paths, test counts and phase checklist, is preserved as literal text for historical provenance. Never use it to choose the current branch, environment, startup commands or next assignment. Only the first YAML block at the beginning of this file is active note metadata.
+
+```text
 ---
 type: project-state
 status: active
@@ -131,3 +133,4 @@ The next major work remains centered on production-safe time semantics, especial
 - `jenozu/trade-alerts/config/strategy.yaml`
 - `jenozu/trade-alerts/config/sessions.yaml`
 - `jenozu/trade-alerts/run_pipeline.py`
+```
