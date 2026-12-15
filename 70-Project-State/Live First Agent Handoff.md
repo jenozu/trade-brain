@@ -11,7 +11,7 @@ tags: [mnq, live-first]
 Start here for a fresh GPT/Claude conversation. Read only relevant notes: [[Current System State]], [[Repository and Branch Registry]], [[Live First Development Roadmap]], [[Known Issues]], [[Current Agent Responsibilities]] and the [master specification](../20-Architecture/LIVE_FIRST_SPEC.md). Read task-specific strategy/architecture note and linked implementation handoff at exact ref. Default branch and draft candidates are different; no merge or release authority unless explicitly assigned.
 
 ## Handoff to coordinator
-PR37 6c89036d588ed687855ccd410a5e486c4ebafdb4: 11 hosted workflows passed; PR38 12f9a183d0bd6485d4fa9e69c7acc7e9343a533d: five passed, runtime wiring still open. Topstep draft #1 1aaac118822fe7d3e6151ded37d6d89966fdc868: push/PR synthetic workflow passed, P03 browser acceptance outstanding. Data/SNR corrections first; then contextual runtime, dashboard and P04/P05 after scoped acceptance. No automatic trade actions. Owner strategy worksheet remains pending, provider recording disabled. See focused notes for evidence and limitations.
+PR37 6c89036d588ed687855ccd410a5e486c4ebafdb4: 11 hosted workflows passed; PR38 12f9a183d0bd6485d4fa9e69c7acc7e9343a533d: five passed, runtime wiring still open. Topstep draft #1 1aaac118822fe7d3e6151ded37d6d89966fdc868: push/PR synthetic workflow passed, P03 browser acceptance outstanding. Data/SNR corrections first; then contextual runtime, dashboard and P04/P05 after scoped acceptance. No automatic trade actions. Remaining owner strategy questions are pending; original signed SNR and both remediation priorities are already approved (see [[Strategy Owner Decisions]]). Provider recording disabled. See focused notes for evidence and limitations.
 
 ## Repeatable handoff protocol
 1. Publish only assigned repository changes on dedicated branch; identify base ref/SHA and dependencies; no unapproved merge.
@@ -24,6 +24,10 @@ PR37 6c89036d588ed687855ccd410a5e486c4ebafdb4: 11 hosted workflows passed; PR38 
 Example fresh prompt: “You own [specific workstream] in [repo]. Read Trade Brain Home and [focused note], verify current head against [branch/PR/SHA] and actual CI. Preserve exact MNQ, causal data and manual-only scope. Implement only assigned work, report blockers and update Trade Brain after publication. Do not merge.”
 
 ## Historical 2026-12-11 prompts (preserved, not current implementation instructions)
+
+**ARCHIVED TRANSCRIPT ONLY — NOT ACTIVE METADATA, AGENT ASSIGNMENTS OR OPERATING INSTRUCTIONS.** Former frontmatter, prompts and setup instructions are preserved below as literal historical text. Do not execute or activate them; use the current handoff above and the latest coordinator authorization. Only the first YAML block at the beginning of this file is active note metadata.
+
+```text
 ---
 type: project-state
 status: active
@@ -55,3 +59,4 @@ Act as lead developer for jenozu/topstep. Read the same master specification. Au
 Act as knowledge architect. Read master specification and SCHEMA.md. Audit strategy notes, original conversations, indicators, decisions and research; preserve provenance and conflicts. Record current strategy: HTF context vs LTF momentum, CHoCH not automatic bias flip, liquidity not automatic reversal, preferred/alternative scenarios, confirmation before entry, structural invalidation and stops, meaningful target zones without fixed spacing or 100-point minimum. Recover both original TradingView SNR versions, exact Pine formulas, smoothing, warmup, thresholds, MTF and signed/unsigned distinctions; provisional formula is not verified. Record Live First decision, deferred backtests/Rust, forward testing, manual execution, deterministic calculations, continuous updates and extension permission boundaries. Reference agreed schema once published. Distinguish user requirements, proposals and tested findings. Begin with knowledge audit, conflicts and missing sources; update incrementally.
 
 These are condensed operational handoffs based on the three prompts in the 2026-12-11 conversation, not verbatim transcripts. The master specification governs detailed requirements.
+```
