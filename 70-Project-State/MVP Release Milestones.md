@@ -2,11 +2,13 @@
 type: project-state
 status: active
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-16
 confidence: observed
 tags: [mnq, live-first, mvp]
 ---
 # MVP Release Milestones
+
+**Operational update 2026-12-16:** [[Master Completion Checklist]] is the current task order, latest exact-head evidence and agent naming reference for all three MVPs. Earlier checkpoint descriptions below are retained for provenance; use the checklist for current PR39/40/41 and P03 status. Full requirements and safety gates remain unchanged.
 
 Owner clarification 2026-12-15 (America/Toronto): premarket preparation is the immediate goal; full analysis taking roughly 11–15 seconds is acceptable if results and plotting can be delivered within 30 seconds. Continuous actionable WAIT/READY/ENTRY VALID monitoring and notifications are not required for the first usable milestone. The full Live First v1.3 roadmap remains in scope over subsequent milestones. December 16 morning is a goal, not an acceptance waiver or delivery promise.
 

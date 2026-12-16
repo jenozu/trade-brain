@@ -2,11 +2,13 @@
 type: project-state
 status: active
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-16
 confidence: observed
 tags: [mnq, live-first]
 ---
 # Live First Development Roadmap
+
+**Operational update 2026-12-16:** [[Master Completion Checklist]] is the current task order, latest exact-head evidence and agent naming reference for all three MVPs. Earlier checkpoint descriptions below are retained for provenance; use the checklist for current PR39/40/41 and P03 status. Full requirements and safety gates remain unchanged.
 
 Scope clarification 2026-12-15: [[MVP Release Milestones]] governs release ordering: MVP1 Premarket Trading Assistant, MVP2 Live Trading Assistant, MVP3 Trading Intelligence Platform. The following dependency roadmap is retained; do not initiate unrelated development. Continuous live strategy optimization and notifications are not required for MVP1, but freshness and drawing safety remain mandatory.
 

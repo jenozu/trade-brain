@@ -1,8 +1,9 @@
 # Trading Brain
 
-Central knowledge base for the MNQ Live Trading Assistant — Live First v1.3. Updated 2026-12-15. **Core candidate, not release-ready.**
+Central knowledge base for the MNQ Live Trading Assistant — Live First v1.3. Updated 2026-12-16. **Core candidate, not release-ready.**
 
 ## Start here — current authoritative state
+- [Master Completion Checklist](70-Project-State/Master%20Completion%20Checklist.md) — **single operational checklist for finishing all three MVPs; start every new agent here**
 - [Current System State](70-Project-State/Current%20System%20State.md) — status vocabulary and CI evidence
 - [Repository and Branch Registry](70-Project-State/Repository%20and%20Branch%20Registry.md) — exact refs and PRs
 - [MVP Release Milestones](70-Project-State/MVP%20Release%20Milestones.md) — current owner-approved premarket-first priority; full roadmap preserved

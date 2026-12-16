@@ -2,11 +2,13 @@
 type: project-state
 status: active
 created: 2026-09-02
-updated: 2026-12-15
+updated: 2026-12-16
 confidence: observed
 tags: [mnq, live-first, project-state]
 ---
 # Current System State
+
+**Operational update 2026-12-16:** [[Master Completion Checklist]] is the current task order, latest exact-head evidence and agent naming reference for all three MVPs. Earlier checkpoint descriptions below are retained for provenance; use the checklist for current PR39/40/41 and P03 status. Full requirements and safety gates remain unchanged.
 
 **As of 2026-12-15: core candidate integrated in draft branches; NO-GO for live trading reliance.** Local Windows PC (32 GB RAM), exact MNQ, read-only ProjectX, loopback dashboard, manual execution only. September VPS and test counts below are historical, not startup instructions. [[Repository and Branch Registry]] records exact default heads and PR refs; [[Live First Development Roadmap]] governs current priority.
 

@@ -2,11 +2,13 @@
 type: project-state
 status: active
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-16
 confidence: observed
 tags: [mnq, live-first]
 ---
 # Known Issues
+
+**Operational update 2026-12-16:** [[Master Completion Checklist]] is the current task order, latest exact-head evidence and agent naming reference for all three MVPs. Earlier checkpoint descriptions below are retained for provenance; use the checklist for current PR39/40/41 and P03 status. Full requirements and safety gates remain unchanged.
 
 Release verdict: **NO-GO for live trading reliance** as of 2026-12-15. [Independent audit #35](https://github.com/jenozu/trade-alerts/pull/35) pinned PR34; reported 24 open findings (17 P1, 7 P2), no verified production fixes at audit checkpoint. Read [findings](https://github.com/jenozu/trade-alerts/blob/3f31489a64632961821602c8b4c231096d5f0b1c/docs/audit/FINDINGS_REGISTER.md), [remediation plan](https://github.com/jenozu/trade-alerts/blob/3f31489a64632961821602c8b4c231096d5f0b1c/docs/audit/REMEDIATION_MASTER_PLAN.md), [reverification](https://github.com/jenozu/trade-alerts/blob/3f31489a64632961821602c8b4c231096d5f0b1c/docs/audit/INDEPENDENT_REVERIFICATION_CRITERIA.md). Later PRs address portions; do not silently close audit IDs without re-verification.
 
