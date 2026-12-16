@@ -17,3 +17,28 @@ Thumbs.db
 # Local caches
 .cache/
 __pycache__/
+
+# A06 private credentials, browser state and audit files
+*.p12
+*.pfx
+*.jks
+*.kdbx
+*.har
+*.netlog
+*.log
+*.db
+*.sqlite*
+.ssh/
+id_rsa
+id_ed25519
+secrets/
+credentials/
+browser-profile/
+chrome-profile/
+playwright/.auth/
+storage-state.json
+cookies.json
+private-recordings/
+private-trading/
+private-audit/
+*-security-report.json
