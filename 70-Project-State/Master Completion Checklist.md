@@ -12,6 +12,8 @@ tags: [mnq, live-first, mvp, roadmap]
 
 ## How to use this checklist
 
+**Owner preference (2026-12-16):** End each assignment response with a brief, standalone, copyable Coordinator handoff for the master coordinator, including interim updates and owner questions, not only final reports. Include task ID, status, exact checkpoint if applicable, work completed or changes made, verification results, outstanding decisions or blockers, and next action. Distinguish reported results from independently verified evidence. Keep routine summaries to roughly five to eight lines. Follow existing privacy and authorization rules. A handoff is not automatic task acceptance.
+
 - One accountable agent per workstream. Owner naming instruction 2026-12-16: every new assignment chat title must start with the checklist task ID and include the P-phase where applicable (e.g. A02 - SNR Remediation, A04 - Contextual Runtime, B04 / P03 - Drawing Management, B05 / P04 - Automatic Chart Synchronization, B07 / P05 - Integrated Safety Verification). Preserve IDs in follow-up prompts and rename existing conversations manually if necessary. Earlier labels below are retained for continuity.
 - Each new assignment includes its task IDs, exact baseline, branch, dependencies, authorized scope, acceptance criteria and prohibition on unapproved merge. Read only relevant notes, not the entire vault.
 - Before marking a task complete: attach date, repo, PR, exact SHA, evidence class, tests/CI and owner acceptance if required. A green synthetic workflow is not live acceptance. Partial work stays unchecked. Update this checklist in Trade Brain through the coordinator; avoid competing edits.
