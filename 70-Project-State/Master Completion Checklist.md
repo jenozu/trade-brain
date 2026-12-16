@@ -51,6 +51,14 @@ Ancestry confirmed by GitHub comparisons: PR38 descends from PR37, PR40 descends
 
 P04 handoff identifies missing original absolute server lease deadline in inspected producer API. B06 requires producer-defined original deadline, receipt/currentness, ordering/revision and trustworthy publication provenance, not an import-time renewal or a digest treated as authentication. Assess this contract gap in A07; implementation/transport scope requires coordinator review and owner authorization where applicable. No task closed in this reconciliation; hosted CI is not desktop/live acceptance. No private reference data or secrets included.
 
+## Coordinator resumption — 2026-12-16
+
+- Independently confirmed private visibility and authenticated connector access for trade-alerts, trade-brain and topstep. Earlier public observations are historical. Owner reports legacy VPS workflow disabled in GitHub settings; workflow enabled/disabled metadata could not be independently retrieved through the current connector, so that control remains subject to A06 verification.
+- A06 candidate: trade-alerts [PR42](https://github.com/jenozu/trade-alerts/pull/42), security/a06-repository-hardening @ 72fb28978a290a6a6e00ddf96680ca694eb92473, based on main @ 8f9b2210eae8425be099f7934ee8c035093a2cf7. Independently observed seven successful PR workflows including [redacted history scan](https://github.com/jenozu/trade-alerts/actions/runs/49901479575) and [synthetic security regression](https://github.com/jenozu/trade-alerts/actions/runs/49901479609). Reviewed candidate legacy workflow: manual-only fail-closed job, no SSH or upload. No merge or workflow activation. Historical exposure, credential disposition, final owner approvals and security review remain open. A07 must incorporate applicable accepted A06 hardening and preserve quarantine; do not restore legacy workflow from older branches.
+- A05 review reported complete, pending final explicit historical omission/calendar policy acceptance. PR39 unchanged and 5/5 hosted CI reconfirmed. Proposed conservative default: zero unverified historical omissions; any bounded historical-only exception requires explicit opt-in, never live strategy or context. Confirm implementation and combined tests; do not treat proposal as owner approval. Exact Thanksgiving intervals in PR39 configuration are [2026-11-26T18:00Z, 2026-11-26T23:00Z) and [2026-11-27T18:15Z, 2026-11-29T23:00Z); final product-specific CME evidence and owner decision outstanding.
+- A04 and B05 accepted statuses preserved. Reconfirmed all four PR40 workflows, both P04 push/PR runs, P03 CI and the earlier PR37/38 checks. No combined branch found in targeted branch search; no inference about unpublished work. PR39 and PR40 diverge at PR37; PR37 descends from PR42's current main base.
+- Active sequence: A05 policy, A06 verification/approval and B04 desktop acceptance in parallel; A07 isolated synthetic integration after A05/A06 dependencies and exact approved pins are confirmed. B05 remains closed for offline scope; B06 and B07 gated. No additional task closure, live reliance or merges authorized. All new conversation names begin with task IDs.
+
 ## Phase A — Finish active work and protect the project
 
 - [x] A01 — Establish Trade Brain, original strategy/SNR sources, three MVP milestones, exact checkpoint registry.
@@ -100,7 +108,7 @@ P04 handoff identifies missing original absolute server lease deadline in inspec
 1. A04 complete at 9e12f920178d48b329b2da3c0483513862dca47d; preserve branch for A07. No additional runtime agent or merge.
 2. Complete B04 on owner desktop when available; rerun with corrected P03 build. Do not repeat the old invalid registry path.
 3. B05 offline implementation accepted at 1976ca0e; preserve draft Topstep PR2. No duplicate implementation, installation or activation. B06/P05 remain gated.
-4. Review A05 and A06 with owner. Prepare A07 combined application assignment after A04/A05. Claude can assess B01 read-only before A07; avoid competing runtime edits.
+4. Finish A05 policy confirmation and A06 security acceptance. Prepare A07 with accepted security hardening plus PR39/40; no implementation until prerequisites confirmed. Claude can assess B01 read-only before A07; avoid competing runtime edits.
 5. Keep PR41 isolated until C04; small safety correction may be prepared offline, but do not distract from the core dependencies.
 6. Continue C and D after the previous acceptance gates, reusing existing implementation. Do not equate feature count with readiness.
 
