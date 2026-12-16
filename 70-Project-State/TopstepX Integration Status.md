@@ -2,11 +2,31 @@
 type: project-state
 status: active
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-16
 confidence: observed
 tags: [mnq, live-first]
 ---
 # TopstepX Integration Status
+
+## Current acceptance — 2026-12-16 (supersedes older status below)
+
+| Phase / checklist | Current disposition | Exact accepted checkpoint |
+|---|---|---|
+| B04 / P03 | Owner desktop acceptance COMPLETE, coordinator verified evidence and CI | Topstep PR1 f5f2e574d7363b8662174d388388f910038c81ca, extension v0.3.1 |
+| B05 / P04 offline | Accepted synthetic adapter/mock synchronization; no activation | Topstep PR2 1976ca0e516a7fd4f97af50905958abb4e7aebb7 |
+| A06 security-hardened P04 successor | Accepted security checkpoint; future integration must preserve lineage and safeguards | Topstep PR3 05bb8e4c21dbd95f15041f849e347b095ee74309 |
+| B06 / P04-C | Blocked pending accepted producer contract, original absolute server lease, trusted provenance, approved transport and explicit authorization | None |
+| B07 / P05 | Not activated; integrated safety acceptance pending | None |
+
+Coordinator independently confirmed PR1/2/3 exact heads remain draft/unmerged, PR3 base equals accepted PR2, [PR1 CI 49725785109](https://github.com/jenozu/topstep/actions/runs/49725785109) completed successfully including pinned upstream checks, Node/Python and three mock browser checks. [Official B04 desktop acceptance record](https://github.com/jenozu/topstep/pull/1#issuecomment-7788867363) contains all 12 checks, evidence classifications and explicit owner approval. Agent reported 63 Node and 7 Python tests passed. Desktop evidence is recorded agent observation and owner confirmation, not a new coordinator desktop rerun.
+
+### B04 accepted desktop scope and results
+
+Single owner-attested MNQH27 practice chart, exact v0.3.1 build, 78 original drawing IDs (not a claim of P02 ID-set equivalence), all preserved. Eleven synthetic TEST lines created, duplicate-free refresh, one update with no new ID, London category removed/restored, clear, reload/explicit restore, expired lease rejection, final clear and inspection. Zero synthetic drawings remain; P03 disabled. No extension-initiated network requests observed during scoped checks; permissions restricted to required site, no incognito/file access. Original evidence records partial owner-confirmed steps, label/style not separately captured unobscured, one accidental refresh with unknown target, final original layout confirmed. Network checks were not exhaustive; no funded/live account approval, order/feed operations, wrong-contract/multichart live test or durable cross-device identity. Stale visual lines may remain until explicit clear. P02 legacy isolated label placement A/B and dedicated browser test limitations remain separately tracked. No raw IDs, prices, account screenshots or provider data copied here.
+
+B04 complete; B05 offline acceptance unchanged. Use PR3 lineage for future B06/P05 work. No transport, P04 activation, additional chart mutation, P05 implementation, merges or release authorized. See [[Master Completion Checklist]] and [[A06 Security Remediation]].
+
+## Historical status — 2026-12-15 (retained for provenance)
 
 Observed 2026-12-15 at [draft PR1](https://github.com/jenozu/topstep/pull/1) @ 1aaac118822fe7d3e6151ded37d6d89966fdc868. Default branch remains original diagnostic; older PR description and synthetic handoff are historical, not current phase status.
 
