@@ -12,6 +12,10 @@ tags: [mnq, live-first, mvp]
 
 Owner clarification 2026-12-15 (America/Toronto): premarket preparation is the immediate goal; full analysis taking roughly 11–15 seconds is acceptable if results and plotting can be delivered within 30 seconds. Continuous actionable WAIT/READY/ENTRY VALID monitoring and notifications are not required for the first usable milestone. The full Live First v1.3 roadmap remains in scope over subsequent milestones. December 16 morning is a goal, not an acceptance waiver or delivery promise.
 
+## Scope clarification — 2026-12-16
+
+Owner has deferred Barchart, its historical download/repair tooling and standalone historical strategy backtesting/optimization/reporting until explicitly revisited. Neither is an active deliverable or independent release gate for MVP1, MVP2 or MVP3. Preserve inactive code, tests and research; no provider reactivation or new historical data collection. ProjectX remains the primary read-only provider. Signed SNR initialization, synthetic regression tests, validated session replay/practice, journal, analytics, coaching and all safety/security checks remain in scope. Replay for reviewing a session is not standalone backtesting. Follow [[Master Completion Checklist]] for the current CI disposition and existing A06-FU05/A08 cleanup path; do not interrupt the in-flight A07 verification or remove shared coverage.
+
 ## MVP 1 — Premarket Trading Assistant (active priority)
 
 - Exact MNQ read-only market data, six signed SNR timeframes, validated session levels (PDH/PDL, London, overnight, premarket), existing eligible selected structural levels, higher-timeframe context and timestamped premarket analysis.
