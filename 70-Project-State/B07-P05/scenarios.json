@@ -50,13 +50,13 @@
   ],
   "positivePrices": {
     "pdh": 20005,
-    "pdl": 20005.25,
-    "london_high": 20005.5,
-    "london_low": 20005.75,
-    "overnight_high": 20006,
-    "overnight_low": 20006.25,
-    "pmh": 20006.5,
-    "pml": 20006.75,
+    "pdl": 20000,
+    "london_high": 20009,
+    "london_low": 20004,
+    "overnight_high": 20013,
+    "overnight_low": 20008,
+    "pmh": 20017,
+    "pml": 20012,
     "support": 20007,
     "resistance": 20007.25,
     "liquidity": 20007.5
@@ -66,7 +66,7 @@
       "id": "P01",
       "area": "positive",
       "setup": "empty verified chart; paired; fresh independently eligible publication",
-      "steps": "Explicit Sync; full eight session lines and three selected structural lines, SNR warmup; unsupported zone present",
+      "steps": "Explicit Sync; full eight session lines and three selected structural lines, SNR warmup; unsupported zone present; repeat from clean fixture with historical analysis still visible but independently fresh current sidecar.",
       "reuse": "P04 Python warmup/structure; P04 JS all eight; MV3 seam",
       "expect": {
         "status": "verified",
@@ -160,15 +160,16 @@
     {
       "id": "P04",
       "area": "positive",
-      "setup": "all eleven owned; PMH developing; PML already final in this targeted fixture",
-      "steps": "Fresh final PMH with same canonical ID, only lifecycle/style changes",
+      "setup": "all eleven owned; both premarket lines developing",
+      "steps": "Fresh publication finalizes PMH and PML with same canonical IDs and prices; only lifecycle/style changes",
       "reuse": "P04 Python/JS developing to final",
       "expect": {
         "status": "verified",
         "current": true,
         "pending": false,
         "operations": [
-          "update:pmh"
+          "update:pmh",
+          "update:pml"
         ],
         "ownedAfter": [
           "pdh",
@@ -184,7 +185,8 @@
           "liquidity"
         ],
         "stable": [
-          "pmh"
+          "pmh",
+          "pml"
         ]
       }
     },
