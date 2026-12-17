@@ -2,11 +2,25 @@
 type: project-state
 status: active
 created: 2026-12-11
-updated: 2026-12-15
+updated: 2026-12-16
 confidence: observed
 tags: [mnq, live-first]
 ---
 # Live First Agent Handoff
+
+**Current A07 baseline (2026-12-16):** [Trade Alerts draft PR43](https://github.com/jenozu/trade-alerts/pull/43), `integration/live-first-mvp1-combined` @ `39a1fd38c4bd449e0ad5f8d20e999ef48ca2bc9b`. Accepted synthetic/mock foundation, not merged, not live/Windows release acceptance. All 15 applicable hosted workflows passed; see [[Master Completion Checklist]] for exact evidence. New MVP1 application work starts at this SHA unless the coordinator accepts a successor. Do not branch from old main or isolated component heads.
+
+Start with [[Master Completion Checklist]], [[Repository and Branch Registry]], [[Current System State]], and task-specific docs. Claude Code Local is the local implementation executor. Verify authorized access and branch SHA; use isolated worktree and never modify accepted inputs. A07 accepted at the exact pinned SHA; no need to rerun A07. B01 is next: [[B01 Implementation Handoff]]. B02 and B06 coordinate shared runtime/schema ownership; B06 preparation remains separate. [[A08 CI Rationalization]] proposes a future review, not permission to edit workflows or skip applicable gates.
+
+Exact MNQ, completed/provisional separation, observed-only context, conservative seed validation, zero unexplained omissions, disabled ATR-only exception, atomic publication, original provider expiry and no retained lease renewal remain binding. Manual execution only; no unauthorized provider recording, network, account/order operations or actual chart changes. Preserve A06 hardening and the quarantined VPS workflow.
+
+Barchart/download/repair, standalone historical strategy backtesting/optimization/reporting, and D04 Trading Coach are deferred; preserve code/history/tests. ProjectX read-only when authorized, same-contract SNR initialization, synthetic regressions, practice/session replay, journal, analytics, execution discipline and shared safety remain active. D05 ends at analytics; D06/D07 retain shared audit findings.
+
+Keep the repeatable handoff protocol below; older checkpoint and prompts are historical only.
+
+## Historical record — superseded where inconsistent (preserved)
+
+The material below records earlier observations or assignments. Do not use it to select the current baseline, task status or operating instructions; the current section and [[Master Completion Checklist]] control.
 
 Start here for a fresh GPT/Claude conversation. Read only relevant notes: [[Current System State]], [[Repository and Branch Registry]], [[Live First Development Roadmap]], [[Known Issues]], [[Current Agent Responsibilities]] and the [master specification](../20-Architecture/LIVE_FIRST_SPEC.md). Read task-specific strategy/architecture note and linked implementation handoff at exact ref. Default branch and draft candidates are different; no merge or release authority unless explicitly assigned.
 
