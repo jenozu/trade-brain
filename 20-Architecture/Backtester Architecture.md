@@ -12,6 +12,8 @@ tags:
 
 # Backtester Architecture
 
+> Owner scope decision 2026-12-16: standalone historical strategy backtesting, optimization and reporting and Barchart download/repair are deferred. This is a preserved historical architecture reference, not current instructions to run research or start from old main. Signed SNR historical initialization, synthetic regressions and session replay remain active. See [[Master Completion Checklist]].
+
 ## Purpose
 
 Describes the current deterministic research/backtesting pipeline and the architectural rules that must remain stable as the system becomes production-capable.

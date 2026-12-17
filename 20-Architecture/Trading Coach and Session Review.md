@@ -8,7 +8,9 @@ tags: [nq, live-first, education, replay]
 ---
 # Trading Coach, Market Replay and Session Review
 
-> 2026-12-15 status notice: requirements preserved below. Storage/journal/analytics merged individually; replay/coach/dashboard feature work exists on draft branches and combined candidate. Further advanced work deferred; provider recording remains disabled. See [[Current System State]] and [[Live First Development Roadmap]].
+> Owner scope decision 2026-12-16: D04 Trading Coach is explicitly deferred, including coach UI/LLM integration and coach-only gates. Keep all source, tests and historical requirements. D01–D03/D05 practice, replay, journal and analytics remain active; D05 ends at analytics. Actual provider recording requires separate rights and authorization. C04 execution discipline and shared security/compatibility remain active. See [[Master Completion Checklist]].
+
+> Historical 2026-12-15 status notice: requirements preserved below. Storage/journal/analytics merged individually; replay/coach/dashboard feature work exists on draft branches and combined candidate. Further advanced work deferred; provider recording remains disabled. See [[Current System State]] and [[Live First Development Roadmap]].
 
 Companion to [Live First master specification](LIVE_FIRST_SPEC.md). User approved the educational module on 2026-12-11. Requirements are not evidence of implementation or trading edge.
 

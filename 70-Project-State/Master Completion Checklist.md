@@ -189,7 +189,7 @@ Accepted synthetic/mock integration at [Trade Alerts draft PR43](https://github.
 ## Current next actions — A08 reconciliation draft
 
 - Claude Code Local: B01 implementation authorized from exact accepted PR43; verify private access locally. See [[B01 Implementation Handoff]]. No dependency on CI redesign or A08 merge.
-- B02 implementation pending; coordinate dashboard/runtime ownership with B01; accepted calendar evidence is not activation permission.
+- B02 implementation pending; coordinate dashboard/runtime ownership with B01; accepted calendar evidence is not activation permission. See [[Live First Development Roadmap]] and pinned PR4 for CAL01–CAL12.
 - B06 preparation PR6, C01 PR5 and C03 PR7 exist as separate drafts; review without duplicating or modifying their files. B06 implementation requires accepted producer contract and scoped transport authorization.
 - B08 preparation accepted; actual B08 only at final approved MVP1 candidate including B01–B07. B07 follows approved B06; B09 independent release review after applicable gates. B10 optional.
 - A08 remains unchecked pending coordinator acceptance. No merge, live/provider access or CI changes authorized.

@@ -6,7 +6,7 @@ This repository is an Obsidian-compatible Markdown knowledge base. It stores dur
 
 ## Authority
 
-This repository is a knowledge layer, not implementation truth. The `jenozu/trade-alerts` and `jenozu/topstep` repositories are implementation truth at exact inspected refs. Default branches describe merged behavior; draft PRs and local-only work must be labeled separately. Start at [current state](70-Project-State/Current%20System%20State.md) and [registry](70-Project-State/Repository%20and%20Branch%20Registry.md). Owner-approved requirements govern intended behavior; a code/test result is not approval or live acceptance.
+This repository is a knowledge layer, not implementation truth. The `jenozu/trade-alerts` and `jenozu/topstep` repositories are implementation truth at exact inspected refs. Default branches describe merged behavior; draft PRs and local-only work must be labeled separately. Start at the [Master Completion Checklist](70-Project-State/Master%20Completion%20Checklist.md), then [current state](70-Project-State/Current%20System%20State.md) and [registry](70-Project-State/Repository%20and%20Branch%20Registry.md). Owner-approved requirements govern intended behavior; a code/test result is not approval or live acceptance.
 
 If a note here conflicts with current code or tests, the conflict must be investigated rather than silently resolved in favor of the note.
 

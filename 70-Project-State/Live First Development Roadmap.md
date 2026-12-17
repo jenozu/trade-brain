@@ -10,6 +10,8 @@ tags: [mnq, live-first]
 
 **Current A07 baseline (2026-12-16):** [Trade Alerts draft PR43](https://github.com/jenozu/trade-alerts/pull/43), `integration/live-first-mvp1-combined` @ `39a1fd38c4bd449e0ad5f8d20e999ef48ca2bc9b`. Accepted synthetic/mock foundation, not merged, not live/Windows release acceptance. All 15 applicable hosted workflows passed; see [[Master Completion Checklist]] for exact evidence. New MVP1 application work starts at this SHA unless the coordinator accepts a successor. Do not branch from old main or isolated component heads.
 
+Calendar evidence (B02/B08 D5): [accepted draft PR4](https://github.com/jenozu/trade-brain/blob/96b2757ff7a977439ec4c6b1588b06bd8767b4f8/70-Project-State/B02%20CME%20MNQ%20Calendar%20Verification.md). Eight owner-supplied MNQ exports, 24 observations / 18 dates / six repeated / zero overlapping contradictions per coordinator; candidate half-open no-matching UTC intervals: Thanksgiving 2026-11-26T18:00Z–23:00Z (PREOPEN, not CLOSED); Black Friday 2026-11-27T18:15Z–2026-11-29T23:00Z; Christmas 2026-12-24T18:15Z–2026-12-27T23:00Z; New Year 2026-12-31T22:00Z–2027-01-03T23:00Z. Evidence only, not activation. Bind exact contract and separate historical/live permission, effective dates and revalidation; recheck future schedules; validate shortened final 4h and other candles, DST, trade-date versus strategy sessions and CAL01–CAL12 synthetic regressions. No unexplained omissions or seed-only context; optional ATR-only exception remains disabled, conservative A05 fallback unchanged. No new permission or config activated.
+
 ## Remaining dependency map (proposed sequencing; checklist governs acceptance)
 | Task | Readiness / dependency |
 |---|---|
