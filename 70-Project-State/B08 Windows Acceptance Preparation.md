@@ -8,7 +8,7 @@ tags: [mnq, live-first, mvp, windows]
 ---
 # B08 - Windows Acceptance Preparation — owner-approved procedure
 
-Prepared and reviewed 2026-12-16. **All eight B08 owner decisions approved; procedure only. B08 remains unchecked until actual Windows acceptance.** No application or installation changes, ProjectX access, credential changes, chart activation, actual market-data recording, firewall modifications, merges or interference with A07. Existing Master Completion Checklist gates govern execution; no new phase or approval gate is created. This document does not approve live testing or reliance.
+Prepared and reviewed 2026-12-16. **All eight B08 owner decisions and the preparation deliverable accepted by the coordinator, subject to the two clarifications incorporated here; procedure only. B08 remains unchecked until actual Windows acceptance.** No application or installation changes, ProjectX access, credential changes, chart activation, actual market-data recording, firewall modifications, merges or interference with A07. Existing Master Completion Checklist gates govern execution; no new phase or approval gate is created. This document does not approve live testing or reliance.
 
 ## 0. Basis and what was verified
 
@@ -17,7 +17,8 @@ Prepared and reviewed 2026-12-16. **All eight B08 owner decisions approved; proc
 | Repo access | trade-alerts, trade-brain, topstep: all PRIVATE, authenticated `gh` read access confirmed |
 | Pins present locally | PR37 `6c89036d`, PR38 `12f9a183`, PR39 `0afd8abf`, PR40 `9e12f920`, PR42 `72fb2897` all resolve as commits after fetch |
 | Topstep successor | `05bb8e4c21dbd95f15041f849e347b095ee74309` (P04, PR3), accepted security-hardened successor to PR2 `1976ca0e516a7fd4f97af50905958abb4e7aebb7`; offline scope only |
-| Combined A07 SHA | Not evidenced at review; proposed combined branch returned not found. A07 assigned to isolated authenticated local executor; no inference about unpublished work. Every executable step below uses coordinator-accepted `<A07_SHA>` only |
+| Combined A07 SHA | Not evidenced at review; proposed combined branch returned not found. A07 assigned to isolated authenticated local executor; no inference about unpublished work. A07 is the upstream integration baseline, not necessarily the final B08 test target |
+| Final MVP1 acceptance checkpoint | `<MVP1_SHA>` = final coordinator-approved trade-alerts MVP1 integration commit incorporating applicable B01–B07 changes, with exact corresponding Topstep/extension refs as applicable. Not necessarily the original A07 SHA; final B08 results must be tied to this checkpoint |
 | Scripts reviewed (at PR40) | `scripts/windows/Start-TradeAlerts.ps1`, `Stop-TradeAlerts.ps1`, `Test-TradeAlertsEnvironment.ps1`, `Test-ProjectXConnection.ps1` |
 | App surface (at PR40) | `src/live_first_app.py`: `GET /api/health`, `GET /api/state`, `GET /`; flags `--mode synthetic|mock|live`, `--subscription`, `--approved-gaps`, `--rollover-start`, `--practice-only`, `--record-synthetic`, `--port` (default 8765, TrustedHost loopback) |
 | Local checkout | Original preparer reported unrelated uncommitted edit to `src/live_first_app.py`; not independently inspected by reviewer. Acceptance must use a separate clean clone/worktree and leave existing checkout untouched |
@@ -30,7 +31,7 @@ Docs read: Master Completion Checklist, MVP Release Milestones, Windows Local Ac
 
 ## 1. Windows installation and startup procedure
 
-All commands in PowerShell. `<A07_SHA>` is supplied by the coordinator. Nothing below touches the existing `trade-alerts` checkout.
+All commands in PowerShell. `<MVP1_SHA>` is the final coordinator-approved MVP1 integration checkpoint incorporating applicable B01–B07 changes; the coordinator supplies its exact SHA and corresponding Topstep/extension refs. A07 remains the upstream dependency. Preliminary checks on an earlier accepted checkpoint may be reused as supporting evidence, but do not substitute for actual B08 acceptance at the final checkpoint. Nothing below touches the existing `trade-alerts` checkout.
 
 ### 1.1 Clean checkout of the exact SHA
 ```powershell
@@ -38,9 +39,9 @@ $A = Join-Path (Split-Path (Get-Location)) 'trade-alerts-b08'      # new folder,
 git -c core.autocrlf=false -c core.eol=lf clone https://github.com/jenozu/trade-alerts.git $A
 cd $A
 git config core.autocrlf false; git config core.eol lf
-git fetch origin <A07_SHA>
-git switch --detach <A07_SHA>
-git rev-parse HEAD                                            # must equal <A07_SHA> exactly
+git fetch origin <MVP1_SHA>
+git switch --detach <MVP1_SHA>
+git rev-parse HEAD                                            # must equal <MVP1_SHA> exactly
 git status --porcelain                                        # must be empty
 git ls-files --eol | Select-String 'w/crlf' | Measure-Object  # Count must be 0
 ```
@@ -49,7 +50,7 @@ Ancestry gate (every ancestor result must be True; stop if any false):
 foreach ($p in '6c89036d588ed687855ccd410a5e486c4ebafdb4','12f9a183d0bd6485d4fa9e69c7acc7e9343a533d','0afd8abf5f3821d9bc30188ded3216f6a2590318','9e12f920178d48b329b2da3c0483513862dca47d','72fb28978a290a6a6e00ddf96680ca694eb92473') { git merge-base --is-ancestor $p HEAD; "$p ancestor=$($LASTEXITCODE -eq 0)" }
 git rev-parse HEAD:.github/workflows/run-trade-experiment.yml   # must equal 380ef46d626e131233794e4c02a27ac4f20bd6e5 (A06 quarantined blob)
 ```
-Also confirm hosted CI for `<A07_SHA>` is green (`gh run list --commit <A07_SHA>`) before starting; inspect applicable jobs, not skipped checks. Confirm private visibility and legacy workflow administrative disablement before and after publication; preserve A06 quarantine and hardening. Local results are recorded separately from hosted.
+Also confirm hosted CI for `<MVP1_SHA>` is green (`gh run list --commit <MVP1_SHA>`) before starting; inspect applicable jobs, not skipped checks. Confirm private visibility and legacy workflow administrative disablement before and after publication; preserve A06 quarantine and hardening. Local results are recorded separately from hosted.
 
 ### 1.2 Python environment
 ```powershell
@@ -68,13 +69,13 @@ if (Test-Path package-lock.json) { npm ci --no-audit --no-fund } else { npm inst
 npm ls --all --json > $env:TEMP\b08-npm-tree.json # local evidence, sanitize before sharing
 npm run build; npx playwright install chromium; cd ..
 ```
-Review exact A07 script behavior before using `-Build`. Record Python/Node/npm/pip/browser versions, dependency trees and sanitized hashes, `pip check` and applicable dependency-integrity/security results. Install tooling only through the existing approved setup; S1 test execution itself is offline. If npm creates an untracked lockfile, preserve it as local evidence outside the tracked source tree and restore the clean checkout without altering tracked files. D4 does not waive an actual security or correctness failure.
+Review exact `<MVP1_SHA>` script behavior before using `-Build`. Record Python/Node/npm/pip/browser versions, dependency trees and sanitized hashes, `pip check` and applicable dependency-integrity/security results. Install tooling only through the existing approved setup; S1 test execution itself is offline. If npm creates an untracked lockfile, preserve it as local evidence outside the tracked source tree and restore the clean checkout without altering tracked files. D4 does not waive an actual security or correctness failure.
 
 ### 1.4 Environment configuration (credentials never exposed)
 - Synthetic/mock tests use no real credentials. For provider-dependent acceptance only, complete existing A06-FU08: owner securely makes unchanged canonical `PROJECTX_USERNAME` and `PROJECTX_API_KEY` available in the isolated local environment; no secret output, copy to chat/Git, modification or rotation. If `.env` is used, `git check-ignore -q .env` must succeed and `git ls-files .env` must be empty.
-- `.\scripts\windows\Test-TradeAlertsEnvironment.ps1` reports only set/blank status; verify A07 effective configuration and inherited environment without printing values.
+- `.\scripts\windows\Test-TradeAlertsEnvironment.ps1` reports only set/blank status; verify effective configuration at `<MVP1_SHA>` and inherited environment without printing values.
 - Telegram/Barchart/VPS permanently inactive: `TELEGRAM_ENABLED=false`, token/chat ID not required, `TRADE_ALERTS_RESTART_SERVICES` disabled; do not use legacy `TOPSTEP_*` aliases when canonical credentials are present. No retired services restarted; no historical research or functionality deleted. A06-FU05 governs any separately authorized cleanup.
-- Preserve local storage, state, logs and workspace functions for MVP2/MVP3. Verify effective Windows-local `DATA_DIR` usage, explicit workspace paths and permissions against A07; no retired Linux/VPS paths. Do not assume the variable is unused or remove existing functionality.
+- Preserve local storage, state, logs and workspace functions for MVP2/MVP3. Verify effective Windows-local `DATA_DIR` usage, explicit workspace paths and permissions against `<MVP1_SHA>`; no retired Linux/VPS paths. Do not assume the variable is unused or remove existing functionality.
 - Read-only sim only under S3/S4 authorization. No order/account operations, external transfers or actual provider recording; synthetic workspace data only in explicit isolated approved paths.
 
 ### 1.5 Start / health / stop / restart
@@ -97,7 +98,7 @@ Logs: `data\logs\live-first-app.log` / `.err.log` (gitignored). Never attach raw
 | R1 | Python ranges and transitive dependencies | Tested exact-version hashed dependency lock mandatory before final release (D06/D07); not B08 blocker by itself |
 | R2 | No dashboard lockfile at PR40 (A06 SEC-012) | A06-FU01: commit package-lock.json, use npm ci, verify Windows/CI before final release |
 | R3 | No .gitattributes at PR40 | Explicit reviewed line-ending rules before final release; until then use clean LF checkout and verify archive compatibility |
-| R4/R5 | Toolchain drift | Record exact Python (3.12.x proposed), Node, npm, pip and browser versions; use compatible A07 versions; no new phase |
+| R4/R5 | Toolchain drift | Record exact Python (3.12.x proposed), Node, npm, pip and browser versions; use compatible final MVP1 checkpoint versions; no new phase |
 | R6 | Legacy environment template | D6/A06-FU05, verify Windows paths and retired settings without deleting research or features |
 | R7 | Health is not market-data readiness | B02/B08 measure independently |
 | R8/R9 | Hidden process/log growth and forced stop | B08 record limitations and verify safe stop/restart; consolidate non-blocking operational improvements under D06/D07; storage recovery under existing D01/D05 as applicable |
@@ -132,23 +133,23 @@ Run in the B08 clone with `$env:PYTHONPATH = "$PWD;$PWD\src"` and `$env:GIT_CONF
 | # | Command | Pass |
 |---|---|---|
 | T1 | `python -m pytest -q tests/test_live_first_runtime.py tests/test_live_projectx.py tests/test_live_contracts.py tests/test_live_setup_state.py tests/test_live_first_analysis.py tests/test_signed_snr.py tests/test_snr.py tests/test_snr_production.py tests/test_rollover.py` | 0 failed |
-| T2 | `python -m pytest -q tests/test_independent_chart_levels.py tests/test_contextual_publication.py` (+ any A07-added contextual runtime tests) | 0 failed |
+| T2 | `python -m pytest -q tests/test_independent_chart_levels.py tests/test_contextual_publication.py` (+ applicable contextual runtime tests added through the final MVP1 checkpoint) | 0 failed |
 | T3 | A06 security set: `tests/test_archive_experiment.py tests/test_automation_commands.py tests/test_production_operations.py tests/test_projectx_client.py` | 0 failed |
 | T4 | Storage/workspace: `test_dashboard_workspace test_dashboard_practice test_session_storage test_session_storage_integration test_trading_journal` | 0 failed |
-| T5 | Full `python -m pytest -q` | 0 failed; record count (PR39 reported 1149 full; A07 count will differ) |
+| T5 | Full `python -m pytest -q` | 0 failed; record count (PR39 reported 1149 full; final MVP1 count may differ) |
 | T6 | `python -m dashboard.export_fixtures`; `cd dashboard; npm run build; npm test` | build ok, Playwright all pass; `git status` still clean afterwards |
 | T7 | Synthetic start (1.5) and observe dashboard for 5 min | warmup n/15 progresses, not-ready SNR shown null (never 0), contextual levels independently visible when their exact configured windows have complete coverage, even while SNR warms, no scenario/entry while gate not ready |
 | T8 | `Start-TradeAlerts.ps1 -Mode mock` | health ok, feed_diagnostics shows counts/states only |
 | T9 | Footprint: after stop, `git status --porcelain` empty; only expected ignored logs/state, explicit synthetic workspace and isolated evidence artifacts; no actual provider records or tracked changes | verified against pre-test inventory |
 | T10 | Synthetic failure matrix rows marked "S" in section 7 | per row |
 
-Evidence: command, exit code, pass/fail counts, `<A07_SHA>`, Python/Node versions. No screenshots needed except optional dashboard screenshot in synthetic mode.
+Evidence: command, exit code, pass/fail counts, `<MVP1_SHA>`, Python/Node versions. No screenshots needed except optional dashboard screenshot in synthetic mode.
 
 ---
 
 ## 4. Authorized provider-testing plan (S3-S4)
 
-**Authorization text the owner gives in chat (template):** "I authorize read-only ProjectX sim market-data access for B08 stages S3-S4 on `<date>` at `<A07_SHA>`, no orders/account endpoints, no recording, no chart activation."
+**Authorization text the owner gives in chat (template):** "I authorize read-only ProjectX sim market-data access for B08 stages S3-S4 on `<date>` at `<MVP1_SHA>`, no orders/account endpoints, no recording, no chart activation."
 
 Pre-conditions: S0-S2 passed; Globex open (not 17:00-18:00 ET halt, not weekend); no other API stream client open (TopstepX web is fine; other scripts closed); a reviewed `--approved-gaps` file applicable to the requested observation/test dates, exact contract and effective calendar (section 11). Preserve conservative regular-schedule fallback; no unverified holiday permissions. S3 connectivity alone does not imply S4 readiness.
 
@@ -160,7 +161,7 @@ Pre-conditions: S0-S2 passed; Globex open (not 17:00-18:00 ET halt, not weekend)
 | P4 | Console-only probe (never written to disk): contract id equals independently verified active MNQ contract and reviewed rollover record (H27 only if still exact), symbol MNQ, feed connected+fresh, `completed_age` within applicable original limit | all true |
 | P5 | Observe 15 min | sequence advances for valid publications; stale/withheld states counted and investigated, never promoted as fresh; no stale actionable UI or new chart mutation |
 
-Console probe: re-read actual A07 schema before execution. Read health/state in memory; emit only sanitized status, boolean exact-contract match, sequence/counts, readiness booleans, age/lease timing and recording-disabled status. Do not dump raw response, prices, warmup objects, provider logs, account identifiers or secrets. The previous PR40 field names are not a schema guarantee.
+Console probe: re-read actual `<MVP1_SHA>` schema before execution. Read health/state in memory; emit only sanitized status, boolean exact-contract match, sequence/counts, readiness booleans, age/lease timing and recording-disabled status. Do not dump raw response, prices, warmup objects, provider logs, account identifiers or secrets. The previous PR40 field names are not a schema guarantee.
 
 Failure handling: auth FAIL -> stop, owner checks key in the provider UI themself; no credential pasted to the agent. MarketHub FAIL with REST PASS -> if no security/correctness issue, one retry within existing authorization after 60 s, then stop and record. Do not change real credentials.
 
@@ -199,7 +200,7 @@ Accepted A05 evidence at [PR39](https://github.com/jenozu/trade-alerts/blob/0afd
 | Developing vs completed | status label matches clock vs window; developing value updates, completed value frozen; canonical drawing IDs stable across updates |
 | Independence | when required session windows are complete and valid, eligible context is independently available even with 4h or other TF warming; unavailable windows remain unavailable; strategy scenarios/entries withheld until their own gates pass |
 | Missing data | window with gaps -> level "unavailable" with coverage metadata, never fabricated |
-| Stale | disconnect feed (section 7) -> levels marked stale, not removed silently, no new chart mutations |
+| Stale | disconnect feed (section 7) -> context no longer presented as current; stale/expired payloads cannot authorize further drawing mutations. Existing chart drawings may remain visible; do not assume automatic marking or removal on the chart |
 | Rollover | levels computed only from the exact contract; no cross-contract window mixing |
 
 Price comparison tolerance: exact to tick (0.25). Compare in memory/local display; persist only match flags, sanitized differences and timing/status, not actual provider prices, candles or raw logs.
@@ -259,7 +260,7 @@ S = synthetic/mock (no approval), L = needs provider authorization, C = needs ch
 | F12 | Halt 17:00-18:00 ET | observe | fail closed, recover at 18:00 | L |
 | F13 | Drawing sync failure | extension disabled/blocked while app publishes | no partial mutation; user drawings intact; clear error | C |
 | F14 | Recovery w/o unsafe mutation | restart app + reload chart | original-ID digest unchanged; only owned drawings changed; historical analysis never re-plots | C |
-| F15 | Expired lease | let lease lapse | drawings marked/removed per P03 expiry, not renewed by heartbeat/refresh | C |
+| F15 | Expired lease | let original producer lease lapse and attempt refresh/apply from the expired payload | reject further mutations from the expired payload (create/update/remove); heartbeat, refresh or replay cannot renew the lease. Existing stale drawings may remain visible and must not be treated as current. Automatic marking/removal is not assumed; record it only if implemented and verified at the pinned checkpoint. Any separate authorized clear/restore follows existing ownership and safety rules | C |
 | F16 | Expired/unverified calendar | synthetic expired or contradictory holiday evidence | conservative A05 regular schedule remains; no unverified closure/omission permissions, affected uncertain or incomplete windows withheld; no fabricated bars | S |
 
 ---
@@ -268,7 +269,7 @@ S = synthetic/mock (no approval), L = needs provider authorization, C = needs ch
 
 Each step: **Do / Expect / Evidence / Pass / If fail / Authorization**.
 
-1. **Get the SHA.** Do: receive `<A07_SHA>` from coordinator. Expect: 40-char SHA, hosted CI green. Evidence: SHA + CI links. Pass: all green. Fail: stop. Auth: no.
+1. **Get the SHA.** Do: receive final coordinator-approved `<MVP1_SHA>` incorporating applicable B01–B07 changes, plus corresponding Topstep/extension refs. Expect: exact 40-char SHA, applicable hosted CI green. Evidence: approved checkpoint + CI links. Pass: all applicable checks green. Fail: stop. Auth: no.
 2. **Fresh folder.** Do: agent runs 1.1. Expect: HEAD = SHA, clean, 0 CRLF, ancestors true, quarantined blob. Evidence: command output. Fail: stop, report. Auth: no.
 3. **Install.** Do: agent runs 1.2-1.3. Expect: no pip/npm errors, `pip check` ok. Evidence: versions + freeze hash. Fail: record package, do not hand-edit requirements. Auth: no.
 4. **Environment.** Do: synthetic without real credentials; before authorized provider use, owner securely makes existing unchanged ProjectX credentials available per A06-FU08. Expect set/blank status only, ignored/untracked secure storage. Fail: stop and report, no key modification. Auth: no network at this step.
@@ -293,7 +294,8 @@ Never capture or persist actual provider prices/candles, `.env`, provider dashbo
 ```
 # B08 Windows Acceptance Report
 Date (America/Toronto): | Agent: | Owner present: yes/no
-trade-alerts SHA: <A07_SHA>   topstep SHA: <...>   extension build: <...>
+Final coordinator-approved MVP1 checkpoint: <MVP1_SHA> (applicable B01–B07 changes)
+trade-alerts SHA: <MVP1_SHA>   topstep SHA: <...>   extension build: <...>
 Hosted CI at SHA: <links>   Local: Windows 11 Pro, 32 GB, Python 3.12.x, Node x
 Authorizations: S3/S4 <date/text ref>, S5 <...>, S6 <...>, S7 <...>
 
@@ -328,7 +330,8 @@ S0..S7
 
 | Dependency | Needed for | Status at review |
 |---|---|---|
-| A07 combined SHA + applicable hosted CI | all executable stages | not evidenced; local executor assigned; preserve exact PR37/38/39/40/42 ancestry, A06 quarantine, storage, A05 and independent context |
+| A07 combined SHA + applicable hosted CI | upstream integration dependency | not evidenced at original review; local executor assigned; preserve exact PR37/38/39/40/42 ancestry, A06 quarantine, storage, A05 and independent context |
+| Final coordinator-approved MVP1 integration checkpoint (`<MVP1_SHA>`) | actual B08 S0–S7 and acceptance evidence | incorporates applicable B01–B07 changes; use exact corresponding Topstep/extension refs. Not necessarily the original A07 SHA |
 | B01 timestamped refresh and evidence | S5/M5/M6 | preparation only pending A07; use request IDs/timestamps where present or documented manual measurement |
 | B02 independent current context/SNR | S4/S5, M3 | open; preserve freshness, coverage, seed separation; resolve reported stale live publication (169/253 withheld at earlier PR39, not combined evidence) |
 | B03 scenario report | S5 | open; no invented strategy decisions |
@@ -338,11 +341,11 @@ S0..S7
 | B07 integrated safety | S6/S7, F13–F15 | open; preserve original IDs, ownership, expiry and recovery |
 | B09 / D06 / D07 | review, final audit and release | existing review gates; D4 reproducibility mandatory before final release; real rollover and calendar maintenance tracked in D07, not additional phase |
 
-S0–S2 and synthetic matrix can execute only on accepted A07 checkpoint after prerequisites; S3/S4 and their current-cutoff checks require existing provider authorization and applicable data/calendar readiness. S5 requires B01–B03, S6/S7 chart checks require applicable B04/B06/B07 safeguards and scoped authorization. Historical reports never become current plot inputs. B08 remains unchecked until actual acceptance; no merge/release/live trading reliance.
+Preliminary S0–S2 and synthetic checks may run on the accepted A07 baseline under existing prerequisites; actual B08 S0–S7 and acceptance evidence must use the final coordinator-approved `<MVP1_SHA>` incorporating applicable B01–B07 changes. Earlier accepted evidence may support the review but cannot substitute for final-checkpoint acceptance. S3/S4 and their current-cutoff checks require existing provider authorization and applicable data/calendar readiness. S5 requires B01–B03, S6/S7 chart checks require applicable B04/B06/B07 safeguards and scoped authorization. Historical reports never become current plot inputs. B08 remains unchecked until actual acceptance; no merge/release/live trading reliance.
 
 ## 11. Remaining execution blockers and eight owner decisions
 
-- A07 exact combined checkpoint and execution evidence outstanding at review; B01–B03 and B06/B07 remain open. B04 accepted in official evidence and current main; no repeat absent new evidence.
+- A07 exact combined checkpoint and execution evidence were outstanding at original review; applicable B01–B03 and B06/B07 changes must be incorporated in the final coordinator-approved MVP1 acceptance checkpoint. B04 accepted in official evidence and reviewed main; no repeat absent new evidence.
 - Calendar: inspected accepted A05 config live_approved_closures.2026-12-14_to_2026-12-23.json, eight regular closure intervals, final ends Dec 23 2026 18:00 ET. This is not an artificial deadline for project completion. Before affected provider-dependent checks, verify applicable official CME MNQ schedule within B02/B08; use existing A05 evidence and conservative fallback, no unverified holiday permissions. The separate Thanksgiving candidate intervals in live_seed_closures.MNQH27.json grant zero permissions. Any genuinely new closure permission must follow existing A05 evidence/owner policy; procedure approval alone does not activate one.
 - Stale current publication and trustworthy producer deadline/provenance must be resolved in existing B02/B06/B07 work, not by extending leases.
 - Actual next rollover cannot be certified by synthetic tests; track the future real event in existing D07 calendar/rollover maintenance and applicable B02/B07/B08 evidence. Not an MVP1 completion blocker solely because the event has not occurred.
@@ -367,6 +370,6 @@ Final owner instruction: consolidate remaining non-blocking improvements into ex
 
 ## Coordinator handoff (copyable)
 
-B08 - Windows Acceptance Review and Owner Decisions: all eight owner decisions approved 2026-12-16; preparation document finalized for coordinator review in existing draft trade-brain PR3, no merge. D1 separate existing authorization scopes; D2 all six SNR TFs graded under accepted criteria; D3 5/30/20 and warm p95 ≤30s; D4 locks/line endings before final release only; D5 narrowly scoped official CME MNQ calendar verification using A05; D6 retired services inactive, ProjectX/local storage/MVP2/MVP3/research preserved; D7 synthetic rollover with seed invalidation, identity, stale and ownership safeguards, real rollover separately tracked; D8 owner-controlled practice interruption, fresh validated recovery, no firewall changes. No extra phases/gates. Existing A07/B01–B03/B06/B07 and scoped authorizations govern execution. B04 formally accepted at pinned PR1 and reconciled with current main; B05 offline accepted with security successor. Calendar verification and actual Windows acceptance not performed. B08 remains unchecked. No code, installation, credential, provider, chart, recording, firewall, main or other agent branch changes. See PR3 for final commit SHA and independent readback/diff verification in review handoff.
+B08 - Windows Acceptance Review and Owner Decisions: all eight owner decisions approved 2026-12-16; preparation deliverable accepted by coordinator with both final documentation clarifications incorporated in existing draft trade-brain PR3, no merge. D1 separate existing authorization scopes; D2 all six SNR TFs graded under accepted criteria; D3 5/30/20 and warm p95 ≤30s; D4 locks/line endings before final release only; D5 narrowly scoped official CME MNQ calendar verification using A05; D6 retired services inactive, ProjectX/local storage/MVP2/MVP3/research preserved; D7 synthetic rollover with seed invalidation, identity, stale and ownership safeguards, real rollover separately tracked; D8 owner-controlled practice interruption, fresh validated recovery, no firewall changes. No extra phases/gates. Existing A07/B01–B03/B06/B07 and scoped authorizations govern execution; actual B08 uses final coordinator-approved MVP1 integration checkpoint incorporating applicable B01–B07 changes, not necessarily original A07. Expired drawing payloads cannot authorize further mutations; existing stale drawings may remain, and automatic removal/marking is not claimed unless implemented and verified. B04 formally accepted at pinned PR1 and reconciled with current main; B05 offline accepted with security successor. Calendar verification and actual Windows acceptance not performed. B08 remains unchecked. No code, installation, credential, provider, chart, recording, firewall, main or other agent branch changes. See PR3 for final commit SHA and independent readback/diff verification in review handoff.
 
 See [[Master Completion Checklist]], [[Windows Local Acceptance]], [[MVP Release Milestones]], [[A06 Security Remediation]].
