@@ -1,5 +1,7 @@
 # A06 security remediation — final owner acceptance and coordinator handoff
 
+**A08 reconciliation (2026-12-16):** A06 formally accepted; A07 accepted subsequently at 39a1fd38c4bd449e0ad5f8d20e999ef48ca2bc9b. Coordinator verified 20-file inventory, 14 unchanged, six workflow changes for dependencies/expanded guard; use latest checklist for current evidence over original handoff. A08 independently rechecked private visibility, workflow 377647661 state disabled_manually and exact PR43 blob 380ef46d626e131233794e4c02a27ac4f20bd6e5. Unsafe original remains in inherited history. Preserve A06-FU01–09, especially FU02/FU05 CI rationalization (proposal only), no administrative changes. All original evidence and residual risks below retained.
+
 Date: 2026-12-16. Status: A06 complete at agent/owner acceptance scope; independent coordinator verification and authorization remain required before A07. No live or release acceptance. Owner explicitly approved all five residual-risk conditions and formal closure.
 
 ## Accepted checkpoints and hosted evidence

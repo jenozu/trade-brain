@@ -2,11 +2,21 @@
 type: project-state
 status: active
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-16
 confidence: observed
 tags: [mnq, live-first]
 ---
 # SNR Verification Findings
+
+**Current A07 baseline (2026-12-16):** [Trade Alerts draft PR43](https://github.com/jenozu/trade-alerts/pull/43), `integration/live-first-mvp1-combined` @ `39a1fd38c4bd449e0ad5f8d20e999ef48ca2bc9b`. Accepted synthetic/mock foundation, not merged, not live/Windows release acceptance. All 15 applicable hosted workflows passed; see [[Master Completion Checklist]] for exact evidence. New MVP1 application work starts at this SHA unless the coordinator accepts a successor. Do not branch from old main or isolated component heads.
+
+A02 and A05 are accepted at bounded numerical/synthetic scope. PR39 @ 0afd8abf5f3821d9bc30188ded3216f6a2590318: six original reference samples accepted under revised criteria, same-input mathematics verified, five hosted workflows green. A07 includes this exact ancestor and seeded minute-boundary recomputation. Preserve signed (Close - Close[14]) / ATR(14), Wilder smoothing period 14; bullish strictly > +1.25, bearish strictly < -1.25; 1m/5m/15m/30m/1h/4h. Do not infer unrestricted provider parity. B08 accepted preparation requires exact contract/boundaries/OHLC/labels, same-input absolute <=1e-9, cross-provider ATR relative <=0.05%, SNR/change/slope absolute <=0.001. Earlier provisional criteria/results below are historical.
+
+A05 D1–D4: validated same-contract suffix then observed fallback; seed cannot supply observed context or current evidence alone; no unexplained omission, optional 59-minute ATR-only exception disabled; conservative fallback until exact-contract calendar authorization. B02 calendar evidence accepted, implementation/permissions outstanding. Actual final-candidate comparisons remain B08.
+
+## Historical record — superseded where inconsistent (preserved)
+
+The material below records earlier observations or assignments. Do not use it to select the current baseline, task status or operating instructions; the current section and [[Master Completion Checklist]] control.
 
 As of 2026-12-15. Formula recovered and synthetic implementation verified at combined PR37; live numerical evidence is user/Claude-reported, not independently rerun by this documentation agent. User installed recovered Pine v6 diagnostic on exact MNQH2027; Claude compared native ProjectX same-contract samples read-only.
 

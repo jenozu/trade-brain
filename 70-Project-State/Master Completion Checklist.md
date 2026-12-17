@@ -8,6 +8,10 @@ tags: [mnq, live-first, mvp, roadmap]
 ---
 # Master Completion Checklist
 
+**Current A07 baseline (2026-12-16):** [Trade Alerts draft PR43](https://github.com/jenozu/trade-alerts/pull/43), `integration/live-first-mvp1-combined` @ `39a1fd38c4bd449e0ad5f8d20e999ef48ca2bc9b`. Accepted synthetic/mock foundation, not merged, not live/Windows release acceptance. All 15 applicable hosted workflows passed; see [[Master Completion Checklist]] for exact evidence. New MVP1 application work starts at this SHA unless the coordinator accepts a successor. Do not branch from old main or isolated component heads.
+
+**A08 draft reconciliation — pending coordinator acceptance.** Formal progress remains foundation 7/8, MVP1 2/10, MVP2 0/7, MVP3 0/6 non-deferred, overall 9/31 (29.0%), historical 9/32. After coordinator accepts A08 only: 8/8 foundation, 10/31 (32.3%), historical 10/32. Preparation and B10 do not count as completed implementation. Historical tables, in-flight CI descriptions and earlier public visibility observations below are historical, not current status. Current exact refs: [[Repository and Branch Registry]]; dependency map: [[Live First Development Roadmap]]; B01: [[B01 Implementation Handoff]]; CI: [[A08 CI Rationalization]].
+
 **Start here for every new trading development conversation.** Owner direction 2026-12-16: finish the whole trading assistant in dependency order, not against a market-open deadline. Preserve all three milestones in [[MVP Release Milestones]]. This is the operational checklist, not a claim of release readiness. NO-GO for live trading reliance until applicable gates pass. Manual execution only. Practice/synthetic validation first. No unauthorized actual market-data recording, order/account operations, transport or sharing.
 
 ## Owner scope decision — Barchart and backtesting deferred (2026-12-16)
@@ -185,7 +189,7 @@ All six B06 design decisions explicitly approved and recorded in [[B06 Owner Des
 - [ ] D06 — **FINAL - Independent System Audit**: reverify all 24 original audit findings at exact integrated release ref; track resolved/deferred/blocked with evidence; unresolved safety blocker prevents release. Verify dependencies, reproducible installation, backups/rollback, no secrets/data leakage, complete CI and Windows/practice checks. Confirm remaining owner decisions and limitations.
 - [ ] D07 — **FINAL - Release and Handoff**: explicit owner acceptance of all applicable milestones, merge approved branches in dependency order, release tags/notes and verified clean startup, update Trade Brain, archive superseded PRs without losing history, maintain calendar/rollover update procedure. No automatic order execution. Software acceptance does not prove trading profitability or justify risking funds.
 
-## Immediate next actions (in parallel)
+## Immediate next actions (in parallel) — superseded historical sequence
 
 1. A04 complete at 9e12f920178d48b329b2da3c0483513862dca47d; preserve branch for A07. No additional runtime agent or merge.
 2. B04 desktop acceptance complete at f5f2e574; preserve the approved P03 checkpoint and keep extension disabled until separately authorized. No retest without new evidence.
@@ -193,5 +197,13 @@ All six B06 design decisions explicitly approved and recorded in [[B06 Owner Des
 4. A05 and A06 coordinator acceptance complete. A07 isolated synthetic implementation authorized at exact accepted PR39/40/42 pins (see A07 authorization above); no main merge. B01 remains read-only until combined acceptance; B08 preparation may follow completed B01 preparation, no provider access.
 5. Keep PR41 isolated until C04; small safety correction may be prepared offline, but do not distract from the core dependencies.
 6. Continue C and D after the previous acceptance gates, reusing existing implementation. Do not equate feature count with readiness.
+
+## Current next actions — A08 reconciliation draft
+
+- Claude Code Local: B01 implementation authorized from exact accepted PR43; verify private access locally. See [[B01 Implementation Handoff]]. No dependency on CI redesign or A08 merge.
+- B02 implementation pending; coordinate dashboard/runtime ownership with B01; accepted calendar evidence is not activation permission. See [[Live First Development Roadmap]] and pinned PR4 for CAL01–CAL12.
+- B06 preparation PR6, C01 PR5 and C03 PR7 exist as separate drafts; review without duplicating or modifying their files. B06 implementation requires accepted producer contract and scoped transport authorization.
+- B08 preparation accepted; actual B08 only at final approved MVP1 candidate including B01–B07. B07 follows approved B06; B09 independent release review after applicable gates. B10 optional.
+- A08 remains unchecked pending coordinator acceptance. No merge, live/provider access or CI changes authorized.
 
 Every task closure updates this file and the relevant detailed evidence note. This checklist supersedes older sequencing instructions where they conflict; the original requirements, owner-approved rules and audit criteria remain authoritative.

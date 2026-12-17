@@ -8,6 +8,10 @@ tags: [mnq, live-first]
 ---
 # TopstepX Integration Status
 
+**Current A07 baseline (2026-12-16):** [Trade Alerts draft PR43](https://github.com/jenozu/trade-alerts/pull/43), `integration/live-first-mvp1-combined` @ `39a1fd38c4bd449e0ad5f8d20e999ef48ca2bc9b`. Accepted synthetic/mock foundation, not merged, not live/Windows release acceptance. All 15 applicable hosted workflows passed; see [[Master Completion Checklist]] for exact evidence. New MVP1 application work starts at this SHA unless the coordinator accepts a successor. Do not branch from old main or isolated component heads.
+
+B04 and B05 accepted separately, current exact refs remain as recorded below; B06 preparation [PR6](https://github.com/jenozu/trade-brain/pull/6) at 3e373e85d9869bc6c032e121ae9c5cabdd8619d7 is draft and does not authorize transport. A07 producer lacks original absolute server lease deadline, publication timestamp, sequence/revision, response creation/expiry and trusted provenance. Original provider deadline exists and is not renewed; never invent expiry at import or refresh. Digest is not authentication. B06 must start extension work from Topstep PR3 @ 05bb8e4c21dbd95f15041f849e347b095ee74309 and coordinate application changes with accepted PR43 successor. No P04 activation or practice mutations without owner authorization.
+
 ## Current acceptance — 2026-12-16 (supersedes older status below)
 
 | Phase / checklist | Current disposition | Exact accepted checkpoint |

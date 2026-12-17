@@ -8,6 +8,20 @@ tags: [mnq, live-first, project-state]
 ---
 # Current System State
 
+**Current A07 baseline (2026-12-16):** [Trade Alerts draft PR43](https://github.com/jenozu/trade-alerts/pull/43), `integration/live-first-mvp1-combined` @ `39a1fd38c4bd449e0ad5f8d20e999ef48ca2bc9b`. Accepted synthetic/mock foundation, not merged, not live/Windows release acceptance. All 15 applicable hosted workflows passed; see [[Master Completion Checklist]] for exact evidence. New MVP1 application work starts at this SHA unless the coordinator accepts a successor. Do not branch from old main or isolated component heads.
+
+**NO-GO for live trading reliance.** Foundation A01–A07 and B04/B05 accepted; A08 pending review. B08 preparation and B02/B08 calendar evidence accepted but not implementation. Nine of 31 non-deferred tasks accepted. See checklist for current counts. Local Windows / loopback, exact MNQ. All three repositories private.
+
+A07 combines corrected signed SNR, independent contextual levels, contextual runtime and A06 security, preserving retained-publication expiry and atomic observed-only sidecars. Hosted conclusions rechecked; detailed counts remain in the coordinator acceptance record, not summed or rerun. P03 v0.3.1 owner-scoped desktop accepted, 78 original IDs preserved, zero synthetic lines remain, disabled; offline P04 accepted, no real transport. Use Topstep PR3 security lineage. B06 producer original absolute lease deadline, publication timestamp/sequence/revision, response expiry and trustworthy provenance remain missing. Provider deadline already exposed; digest alone is not authentication.
+
+Next: B01 timestamped premarket analysis/refresh; B02 independent readiness/calendar; B03 supported scenarios; B06 approved synchronization; B07 chart safety; B08 final Windows candidate; B09 independent review. B10 optional. See [[Live First Development Roadmap]]. Barchart/download/repair, standalone historical strategy backtesting/optimization/reporting, and D04 Trading Coach are deferred; preserve code/history/tests. ProjectX read-only when authorized, same-contract SNR initialization, synthetic regressions, practice/session replay, journal, analytics, execution discipline and shared safety remain active. D05 ends at analytics; D06/D07 retain shared audit findings.
+
+Exact MNQ, completed/provisional separation, observed-only context, conservative seed validation, zero unexplained omissions, disabled ATR-only exception, atomic publication, original provider expiry and no retained lease renewal remain binding. Manual execution only; no unauthorized provider recording, network, account/order operations or actual chart changes. Preserve A06 hardening and the quarantined VPS workflow.
+
+## Historical record — superseded where inconsistent (preserved)
+
+The material below records earlier observations or assignments. Do not use it to select the current baseline, task status or operating instructions; the current section and [[Master Completion Checklist]] control.
+
 **Operational update 2026-12-16:** [[Master Completion Checklist]] is the current task order, latest exact-head evidence and agent naming reference for all three MVPs. Earlier checkpoint descriptions below are retained for provenance; use the checklist for current PR39/40/41 and P03 status. Full requirements and safety gates remain unchanged.
 
 **As of 2026-12-15: core candidate integrated in draft branches; NO-GO for live trading reliance.** Local Windows PC (32 GB RAM), exact MNQ, read-only ProjectX, loopback dashboard, manual execution only. September VPS and test counts below are historical, not startup instructions. [[Repository and Branch Registry]] records exact default heads and PR refs; [[Live First Development Roadmap]] governs current priority.
