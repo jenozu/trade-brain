@@ -14,7 +14,7 @@ Owner clarification 2026-12-15 (America/Toronto): premarket preparation is the i
 
 ## Scope clarification — 2026-12-16
 
-Owner has deferred Barchart, its historical download/repair tooling and standalone historical strategy backtesting/optimization/reporting until explicitly revisited. Neither is an active deliverable or independent release gate for MVP1, MVP2 or MVP3. Preserve inactive code, tests and research; no provider reactivation or new historical data collection. ProjectX remains the primary read-only provider. Signed SNR initialization, synthetic regression tests, validated session replay/practice, journal, analytics, coaching and all safety/security checks remain in scope. Replay for reviewing a session is not standalone backtesting. Follow [[Master Completion Checklist]] for the current CI disposition and existing A06-FU05/A08 cleanup path; do not interrupt the in-flight A07 verification or remove shared coverage.
+Owner has deferred Barchart, its historical download/repair tooling and standalone historical strategy backtesting/optimization/reporting until explicitly revisited. Neither is an active deliverable or independent release gate for MVP1, MVP2 or MVP3. Preserve inactive code, tests and research; no provider reactivation or new historical data collection. ProjectX remains the primary read-only provider. Signed SNR initialization, synthetic regression tests, validated session replay/practice, journal, analytics and all safety/security checks remain in scope. Trading Coach is separately deferred until the owner explicitly revisits it. Replay for reviewing a session is not standalone backtesting. Follow [[Master Completion Checklist]] for the current CI disposition and existing A06-FU05/A08 cleanup path; do not interrupt the in-flight A07 verification or remove shared coverage.
 
 ## MVP 1 — Premarket Trading Assistant (active priority)
 
@@ -31,7 +31,7 @@ Retain original continuous monitoring, efficient update pipeline, live setup pro
 
 ## MVP 3 — Trading Intelligence Platform
 
-Session review, recording, replay, journal, analytics and coaching. Substantial components already implemented; reuse and verify rather than rebuild. Real provider recording remains disabled until retention permission verified. Keep provenance, replay integrity, actual-vs-practice separation and owner acceptance.
+Session review, recording, replay, journal and analytics. Trading Coach (D04) is deferred; current integrated review ends at analytics, and coach-specific acceptance is not a release requirement. Preserve existing coach code, tests and research, shared regressions and security controls. C04 execution discipline remains in scope. See the Master Completion Checklist for CI disposition and scope accounting. Substantial components already implemented; reuse and verify rather than rebuild. Real provider recording remains disabled until retention permission verified. Keep provenance, replay integrity, actual-vs-practice separation and owner acceptance.
 
 ## Execution order and ownership
 
