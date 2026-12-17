@@ -184,14 +184,14 @@ For each of six TFs choose the same completed cutoff UTC in app and TradingView,
 | TradingView vs ProjectX | Directional label | exact |
 | Warmup / provisional | Incomplete or stale input | unavailable/warming, not zero or current; preview separately labeled |
 
-Record momentum values/signs, direction and any near-threshold disagreement; never adjust frozen thresholds to force a pass. If a metric is unavailable, record not ready, not pass. Same-input and cross-provider checks are distinct standards.
+Record sanitized momentum differences/sign-match flags, direction-match flags and any near-threshold disagreement; never adjust frozen thresholds to force a pass. If a metric is unavailable, record not ready, not pass. Same-input and cross-provider checks are distinct standards.
 
 Accepted A05 evidence at [PR39](https://github.com/jenozu/trade-alerts/blob/0afd8abf5f3821d9bc30188ded3216f6a2590318/docs/LIVE_FIRST_SNR_REMEDIATION.md): all six recorded samples passed revised tolerances, including 15m (ATR 0.0083%, SNR 0.000097) and 4h (ATR 0.0265%, SNR 0.00064). Same-input checks passed. This is six reference samples only, not universal TradingView parity or combined Windows acceptance. Do not reopen accepted residuals absent new evidence; repeat all six current-cutoff checks as required by B08. No UTC-bucket fallback or 15m/4h exclusion.
 
 ### 5.2 Contextual levels
 | Level | Check |
 |---|---|
-| PDH/PDL | prior RTH or prior full session per configured definition; compare to TV high/low of that window on MNQH2027 |
+| PDH/PDL | prior RTH or prior full session per configured definition; compare to TV high/low of that window on the exact verified current contract |
 | London H/L | window per `sessions` config; completed after window close, developing during it |
 | Overnight H/L | 18:00 ET -> configured end; developing until window end |
 | Premarket H/L | configured premarket window; developing until 09:30 ET |
@@ -245,13 +245,13 @@ S = synthetic/mock (no approval), L = needs provider authorization, C = needs ch
 
 | # | Case | How | Expected | Type |
 |---|---|---|---|---|
-| F1 | Missing credentials | blank `PROJECTX_*` in a test copy of `.env` | Start/Test scripts refuse: "blank... not attempting authentication"; no network call | S |
+| F1 | Missing credentials | use a synthetic credential-free fixture, no copy of real secrets | Start/Test scripts refuse: "blank... not attempting authentication"; no network call | S |
 | F2 | Invalid authentication | synthetic mocked rejection, no real key modification or deliberate live failed login | auth FAIL with sanitized status only; no key/token/username output | S |
 | F3 | Provider unavailable | synthetic/mock transport failure; real interruption only F11 | status disconnected, no stale actionable bundle, health remains responsive, validated recovery | S |
 | F4 | Missing candles | synthetic gap fixture | affected TF/levels unavailable or seed falls back; nothing fabricated | S |
 | F5 | Contract mismatch / rollover | simulate old-to-new contract and stale rollover record; seed invalidation, exact identity and new generation | mismatch fails closed; old seed/context/publication cannot be current; new exact-contract validated history only; no cross-contract mix; drawing ownership and original deadlines preserved | S |
 | F6 | Delayed responses | mock latency > lease | `completed_bar_expired`, no stale actionable UI | S |
-| F7 | Incomplete SNR init | start live near roll / synthetic short history | TF shows warming/null; context still available | S + L |
+| F7 | Incomplete SNR init | start live near roll / synthetic short history | TF shows warming/null; independently eligible context available only with complete validated coverage | S + L |
 | F8 | Stale contextual data | stop feed in mock | levels marked stale; chart not updated from stale data | S |
 | F9 | Out-of-order results | mock reorder sequence/revision | older revision rejected | S |
 | F10 | Application restart | Stop/Start mid-session | clean start, no reuse of old bundle as fresh, no duplicate drawings | S + L |
@@ -273,18 +273,18 @@ Each step: **Do / Expect / Evidence / Pass / If fail / Authorization**.
 3. **Install.** Do: agent runs 1.2-1.3. Expect: no pip/npm errors, `pip check` ok. Evidence: versions + freeze hash. Fail: record package, do not hand-edit requirements. Auth: no.
 4. **Environment.** Do: synthetic without real credentials; before authorized provider use, owner securely makes existing unchanged ProjectX credentials available per A06-FU08. Expect set/blank status only, ignored/untracked secure storage. Fail: stop and report, no key modification. Auth: no network at this step.
 5. **Synthetic tests.** Do: agent runs section 3. Expect: 0 failed. Evidence: counts. Fail: stop; agent reports, no code change. Auth: no.
-6. **Synthetic app.** Do: start synthetic, open dashboard. Expect: warmup bars, context levels visible early, no trade signals. Evidence: optional screenshot (synthetic only). Fail: stop/restart once, then report. Auth: no.
+6. **Synthetic app.** Do: start synthetic, open dashboard. Expect: warmup bars, independently eligible context visible when coverage complete, no trade signals while gate not ready. Evidence: optional screenshot (synthetic only). Fail: stop/restart once, then report. Auth: no.
 7. **Authorize provider.** Do: type the S3-S4 authorization sentence. Auth: **yes**.
 8. **Connectivity.** Do: agent runs P1-P2 during Globex. Expect: REST=0 MarketHub=0. Evidence: summary line only. Fail: see 4. Auth: covered by 7.
 9. **Live read-only start.** Do: P3-P5. Expect: exact verified active MNQ contract and matching reviewed rollover record, read-only, recording disabled, fresh. Evidence: probe booleans. Fail: stop app, report. Auth: covered by 7.
 10. **SNR check.** Do: for each TF, read TradingView exact-current-contract completed candle values at the agent's named cutoff. Expect: section 5.1 rules. Evidence: sanitized pass/fail and differences only, no raw provider data or account panels. Fail: record, do not investigate accepted residuals. Auth: covered by 7.
 11. **Context check.** Do: compare eight session levels to TV. Expect: exact to tick, correct status. Evidence: match flags and sanitized differences only. Auth: covered by 7.
 12. **Premarket workflow** (needs B01-B03). Do: 09:00 start, 09:15 review, 09:25/09:28 refresh. Expect: timestamped as-of result, cutoff, contract, readiness; old result clearly historical. Evidence: timing CSV. Auth: **yes** (provider, that morning).
-13. **Chart sync** (needs B04, B06, B07). Do: follow P03/P04 owner procedure on the practice chart only. Expect: only owned horizontal lines, idempotent refresh, no user drawing loss. Evidence: practice chart screenshot without account id. Fail: disable extension, stop app, report. Auth: **yes, separate**.
+13. **Chart sync** (needs B04, B06, B07). Do: follow P03/P04 owner procedure on the practice chart only. Expect: only owned horizontal lines, idempotent refresh, no user drawing loss. Evidence: sanitized drawing counts, ownership/ID digest match and status; screenshots only if synthetic and free of provider prices, account identifiers or other sensitive data. Fail: disable extension, stop app, report. Auth: **yes, separate**.
 14. **Performance + recovery.** Do: sections 6-7. Evidence: timing tables. Auth: **yes**.
 15. **Stop.** Do: Stop script. Expect: port free, no PID, git clean, only predeclared ignored local runtime/log, synthetic and sanitized evidence artifacts; no actual market-data records. Evidence: output. Auth: no.
 
-Never screenshot: `.env`, provider dashboard, account ids, broker panels, token/log contents from live mode.
+Never capture or persist actual provider prices/candles, `.env`, provider dashboard, account IDs, broker panels, tokens or raw live logs.
 
 ---
 
