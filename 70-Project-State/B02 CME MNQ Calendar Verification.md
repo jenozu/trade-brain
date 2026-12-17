@@ -139,7 +139,7 @@ Requirements, not implemented or executed repository tests. Local evidence compu
 | CAL02 | Regular winter and summer weekday + weekend schedules; 1380 expected minutes; no matching during preopen; 16:45 CT weekday and 16:00 CT Sunday preopen not OPEN. |
 | CAL03 | Thanksgiving boundaries exactly 18:00Z/23:00Z; 17:59Z minute expected, 18:00Z not expected only under approved calendar, 23:00Z expected; preopen throughout; both opens trade date Nov 27 but separate session anchors. |
 | CAL04 | Black Friday boundaries 18:15Z and Nov 29 23:00Z; Sunday PREOPEN 22:00Z; 3165 minutes without matching; reopen minute expected. |
-| CAL05 | Christmas equivalent 4605 minutes; no Dec 25/26 buckets; Dec 27 22:00Z PREOPEN, 23:00Z OPEN; first post-close minute expected. |
+| CAL05 | Christmas equivalent 4605 minutes; no Dec 25/26 buckets; Dec 27 22:00Z PREOPEN, 23:00Z OPEN; first reopened minute expected; first nonmatching minute at the early close is excluded. |
 | CAL06 | New Year 4380 minutes; full Dec 31 session; no Jan 1/2 buckets; Jan 3 22:00Z PREOPEN and 23:00Z OPEN. |
 | CAL07 | Four shortened/regular segment counts and final bucket lengths above; 13:15 close truncates 1h/30m/4h; as-of just before/at/after close; no empty or cross-session buckets; missing last or interior expected minute fails coverage; no fabricated OHLC/volume. |
 | CAL08 | DST weekend fixtures 2026 Nov 1 and 2027 Mar 14; 18:00 ET anchors map to winter/summer UTC correctly, 23-hour normal sessions, no duplicate/gap at DST transition attributable to local clock alone. |
