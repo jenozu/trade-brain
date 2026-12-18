@@ -1,0 +1,333 @@
+{
+  "version": "1.0.0",
+  "source_sha256": "187376ee87a511ee1981c179720709de9cca3c8122ba80550517cb82d1170776",
+  "rules": [
+    {
+      "rule_id": "C02-D01-v1",
+      "decision": "D01",
+      "authority": "explicit",
+      "policy": "Manual entry [09:30,10:30) ET; warmup before 07:00 where feasible; 5-min refresh until 09:00 then completed 1m; timestamped 09:00/25/28 if available; observe through 11:30. Separate preparation from execution.",
+      "acceptance_and_residual": "09:30 passes time gate; 10:30 fails; no inferred position.",
+      "offline_operations": [
+        "window"
+      ],
+      "status": "partial primitive coverage",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D02-v1",
+      "decision": "D02",
+      "authority": "explicit",
+      "policy": "Daily/4h external; 1h thesis; 30m/15m refinement; 5m/1m execution. Conflicts no forced bias; countertrend entry disabled.",
+      "acceptance_and_residual": "1m CHoCH cannot flip HTF; missing context blocks; protected structure residual.",
+      "offline_operations": [],
+      "status": "specification only",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D03-v1",
+      "decision": "D03",
+      "authority": "explicit",
+      "policy": "Only reversal and continuation; VWAP/cloud/ORB locations or variants.",
+      "acceptance_and_residual": "VWAP touch alone WAIT; continuation requires post-hold micro BOS.",
+      "offline_operations": [],
+      "status": "specification only",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D04-v1",
+      "decision": "D04",
+      "authority": "explicit",
+      "policy": "Causal meaningful liquidity hierarchy, provenance and overlap dedup; no minor pivot auto-promotion.",
+      "acceptance_and_residual": "Known PMH retained; unknown or duplicate not promoted. Exact significance/age/range anchors unresolved.",
+      "offline_operations": [],
+      "status": "specification only",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D05-v1",
+      "decision": "D05",
+      "authority": "explicit",
+      "policy": "Internal 2L/2R, external 5L/5R; completed close strictly beyond 0.25-point buffer; distinguish BOS/CHoCH/MSS.",
+      "acceptance_and_residual": "Close at buffer fails; future pivot unavailable; protected swing selection unresolved.",
+      "offline_operations": [
+        "break",
+        "pivot"
+      ],
+      "status": "partial primitive coverage",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D06-v1",
+      "decision": "D06",
+      "authority": "explicit",
+      "policy": "Known level, same-candle penetration >=1 tick and strict reclaim; equal-level candidate tolerance 2 ticks; recent context 10 detection-TF candles, not entry TTL.",
+      "acceptance_and_residual": "Touch fails; delayed reclaim separate; delayed qualification/cluster rules unresolved.",
+      "offline_operations": [
+        "sweep"
+      ],
+      "status": "partial primitive coverage",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D07-v1",
+      "decision": "D07",
+      "authority": "explicit",
+      "policy": "Completed directional 1m/5m body >=0.80 Wilder ATR14 and >=1.80 median prior 20 bodies; close location >=.75 bull or <=.25 bear. RVOL supportive: prior20 mean, TOD prior20 sessions min5, elevated >=1.50.",
+      "acceptance_and_residual": "Equality passes; doji/zero range fail; missing mandatory baseline unavailable; missing volume not veto. Multi-candle linkage deferred.",
+      "offline_operations": [
+        "displacement"
+      ],
+      "status": "partial primitive coverage",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D08-v1",
+      "decision": "D08",
+      "authority": "explicit",
+      "policy": "Meaningful location -> sweep -> opposing displacement-qualified MSS -> linked zone -> subsequent hold; displacement and MSS may coincide after sweep; no extra BOS required.",
+      "acceptance_and_residual": "Wrong zone or same creation/retest candle fails; mirrored sequence.",
+      "offline_operations": [
+        "sequence"
+      ],
+      "status": "partial primitive coverage",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D09-v1",
+      "decision": "D09",
+      "authority": "explicit",
+      "policy": "Displacement break -> separate subsequent close strictly beyond level -> retest hold -> distinct post-hold micro BOS through confirmed 2L/2R pullback pivot with strict .25 buffer. Broken-level reach and close on accepted side.",
+      "acceptance_and_residual": "No acceptance reuse, no original break reuse; no near-miss tolerance; expiry residual.",
+      "offline_operations": [
+        "sequence"
+      ],
+      "status": "partial primitive coverage",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D10-v1",
+      "decision": "D10",
+      "authority": "explicit",
+      "policy": "FVG first/third wick gap >=1 tick, known at third close, middle candle validating displacement-break. Positive penetration and strict close on correct side of far boundary; equality neither hold nor inversion. Full mitigation distinct from invalidation; first full mitigation may hold, later not fresh. Strict close through creates distinct linked IFVG. Retest within 20 subsequent completed source-TF candles inclusive. Linked FVG initial entry; broken-level continuation allowed; IFVG/OB entry deferred.",
+      "acceptance_and_residual": "Same-price new ID; candle21 fails; wick alone no inversion; no unrelated gap. Reuse/OB/IFVG residual.",
+      "offline_operations": [
+        "fvg",
+        "retest"
+      ],
+      "status": "partial primitive coverage",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D11-v1",
+      "decision": "D11",
+      "authority": "explicit",
+      "policy": "Stable contract/session/direction/family/source identity and explicit revision; rank independent evidence, no forced alternate or automatic flip; ties no preference; countertrend observation.",
+      "acceptance_and_residual": "Rank swap retains ID; zone replacement revision with fresh evidence.",
+      "offline_operations": [],
+      "status": "specification only",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D12-v1",
+      "decision": "D12",
+      "authority": "explicit",
+      "policy": "Mandatory independent gates; descriptive confluence; no score/weights/probability; unsigned legacy isolated; news informational and unknown explicit.",
+      "acceptance_and_residual": "High SNR cannot bypass MSS; optional missing volume not veto; overlap no inflated credit.",
+      "offline_operations": [],
+      "status": "specification only",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D13-v1",
+      "decision": "D13",
+      "authority": "explicit",
+      "policy": "WATCH/WAIT/ENTRY_VALID/MISSED/EXPIRED/INVALIDATED; NO_ANALYSIS availability; READY only current ENTRY_VALID. Preserve historical evidence; no chase, stale suppresses, independent requalification.",
+      "acceptance_and_residual": "Stale prior READY suppressed; recovery reevaluates; no automatic rearm. Exact executable geometry/distance/TTL unresolved.",
+      "offline_operations": [
+        "ready"
+      ],
+      "status": "partial primitive coverage",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D14-v1",
+      "decision": "D14",
+      "authority": "standing",
+      "policy": "A: Separate stop interaction, entry failure, thesis invalidation and HTF change. Conservative eligibility without false structural flips.",
+      "acceptance_and_residual": "Long low <= stop / short high >= stop disables original entry; no inferred fill. D10 strict close invalidates linked FVG; D05 strict buffered close against named protected swing invalidates thesis. Equality at buffer fails. Wick-only not structural break; unrelated level no invalidation; same-bar stop/target order unknown; DOL change contextual. Broken-level failure and protected selection unresolved.",
+      "offline_operations": [
+        "stop",
+        "ambiguous"
+      ],
+      "status": "partial primitive coverage",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D15-v1",
+      "decision": "D15",
+      "authority": "standing",
+      "policy": "Preserve original strict 25-point execution cap (attached playbook explicitly states it), normal 20\u201325 template. 35/45 not approved. Structural stop beyond causal invalidating swing/manipulation wick, never squeeze inward. No sizing change.",
+      "acceptance_and_residual": "Round outward to tick; worst edge long upper entry bound minus stop, short stop minus lower entry bound. 25 passes cap only; 25.25 fails; display over-cap hypothesis as ineligible. Gross MNQ USD = points \u00d7 2 \u00d7 user-supplied quantity; fees/slippage separate unknown. Exact buffer and protected reference selection deferred; no eligible risk result if missing.",
+      "offline_operations": [
+        "risk"
+      ],
+      "status": "partial primitive coverage",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D16-v1",
+      "decision": "D16",
+      "authority": "standing",
+      "policy": "Zero\u2013four genuine forward structural objectives, internal then external where supported; nearest obstacle explicit. No fixed spacing or forced slots; zero objectives non-actionable. Preserves original structural target logic.",
+      "acceptance_and_residual": "Typed zone bounds, source TF, known time, direction and named range; price order, nearest edge for conservative room; overlapping objects retain provenance, no duplicate target credit. Zero/one/four and mirrored tests; behind-entry or invalidated zone rejected. Exact merge tolerance, execution offset and priority ties deferred.",
+      "offline_operations": [],
+      "status": "specification only",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D17-v1",
+      "decision": "D17",
+      "authority": "standing",
+      "policy": "Report conservative room and R to nearest obstacle and each viable objective; retain original ~2R/50-point template as context, not new hard threshold. No hiding nearest wall with distant target.",
+      "acceptance_and_residual": "Long nearest edge minus worst entry; mirror short; divide by positive worst-edge stop risk. Example 20022 entry, 20002 stop, 20035 obstacle =13 pts/.65R; farther 20062 =40 pts/2R. Unknown obstacle/risk blocks eligibility assessment. Exact minimum R/room and barrier bypass policy unresolved; no new threshold.",
+      "offline_operations": [
+        "room"
+      ],
+      "status": "partial primitive coverage",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D18-v1",
+      "decision": "D18",
+      "authority": "standing",
+      "policy": "Preserve confirmed fixed ET half-open sessions and A05 calendar safeguards; UTC internally. OR variants contextual, not standalone entries.",
+      "acceptance_and_residual": "Globex 18\u201317, RTH 09:30\u201316, PM 04\u201309:30, ON 18\u201309:30, London 02\u201305, Asia 20\u201300 internal reference; previous RTH PDH/PDL. Final only with complete coverage; DST/rollover/missing minute/unknown closure tests. OR5/15/30 historical variants not selected as mandatory; shortened/partial/off-session policy deferred.",
+      "offline_operations": [],
+      "status": "specification only",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D19-v1",
+      "decision": "D19",
+      "authority": "explicit",
+      "policy": "Signed (C[t]-C[t-14])/Wilder ATR14; strict >1.25/<-1.25, equality neutral; 1m/5m/15m/30m/1h/4h; descriptive change and slope (t minus t-3)/3; groups 1/5/15 and 30/60/240 unanimous same nonneutral only aligned, all neutral neutral, mixed otherwise, missing explicit.",
+      "acceptance_and_residual": "Provisional not confirmation; no SNR-only action; TradingView parity separate.",
+      "offline_operations": [
+        "snr",
+        "alignment"
+      ],
+      "status": "partial primitive coverage",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D20-v1",
+      "decision": "D20",
+      "authority": "standing",
+      "policy": "Preserve A05 same-contract validated suffix then observed fallback, exchange-aligned 4h and shortened final bar, no unexplained omissions or seed-only current values. No new observation-start exception.",
+      "acceptance_and_residual": "Wrong contract/gap/stitch rejected; completed vs provisional; reference timestamp parity; disabled 59-minute exception remains disabled. Residual calendar/observation-start choices and actual parity verification open.",
+      "offline_operations": [],
+      "status": "specification only",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D21-v1",
+      "decision": "D21",
+      "authority": "standing",
+      "policy": "Read-only management context. Original +1R partial, TP1/halfway, second BOS and BE are plan-specific observations, not universal automatic actions; no sizing/allocation change.",
+      "acceptance_and_residual": "Separate planned milestone, market touch, actual fill and actual stop change. No fill evidence means unknown. 1-contract no forced partial; no automatic BE; exact trigger precedence, cost-adjusted BE, allocations deferred.",
+      "offline_operations": [],
+      "status": "specification only",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D22-v1",
+      "decision": "D22",
+      "authority": "standing",
+      "policy": "Separate per-leg excursion and post-exit hindsight. Adopt audit proposed configurable 15-minute review horizon from final verified exit, truncated at session end/gap/rollover; reporting only, not risk change.",
+      "acceptance_and_residual": "Long MFE=max(0, high-entry), MAE=max(0,entry-low), mirror short, only known holding interval; quantity-aware gross mark-to-market on synchronized observations, not sum of independent extrema. Ambiguous boundary candles bounded/unknown. Partial exit, scaling, gap, mirrored and horizon tests. Exact giveback/portfolio envelope model deferred.",
+      "offline_operations": [
+        "excursion"
+      ],
+      "status": "partial primitive coverage",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D23-v1",
+      "decision": "D23",
+      "authority": "standing",
+      "policy": "Recorded receipt playback separate from opt-in historical simulation; no backdated/unseen fills. Conservative unknown ambiguous OHLC ordering.",
+      "acceptance_and_residual": "Order submission must precede eligible observation; late receipt cannot fill earlier; same-bar both touched unknown; attempts/version separate; fees/slippage/penetration defaults unresolved; historical backtest deferred.",
+      "offline_operations": [
+        "ordering",
+        "ambiguous"
+      ],
+      "status": "partial primitive coverage",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D24-v1",
+      "decision": "D24",
+      "authority": "standing",
+      "policy": "Manual evidence-linked journal, exact execution IDs/contract/timezone, explicit setup association; preserve existing FIFO candidate only for separately validated reporting; no ambiguous auto-match or outcome-based discipline judgment.",
+      "acceptance_and_residual": "Duplicate execution idempotent, correction audit trail, ambiguous same-time fills require association, unknown fees explicit. Genuine sanitized CSV schema, grouping/tags/plan catalog deferred.",
+      "offline_operations": [],
+      "status": "specification only",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D25-v1",
+      "decision": "D25",
+      "authority": "standing",
+      "policy": "Compact current preferred/alternative layers, source TF/lifecycle, hide stale/invalidated by default with audit access; preserve manual drawings and stable ownership. Context-only offline scope.",
+      "acceptance_and_residual": "Toggle changes visibility not analysis; refresh/TF preserves user drawings; stale snapshot cannot activate current drawings. Daily data only approved session definition; actual chart delivery/activation deferred.",
+      "offline_operations": [],
+      "status": "specification only",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D26-v1",
+      "decision": "D26",
+      "authority": "standing",
+      "policy": "Local deterministic default; Telegram/external AI/recording/retention OFF pending separate consent. No transport activation.",
+      "acceptance_and_residual": "Mock dedup by scenario/event/revision, stale suppression; no network transmission by default; no secret/account data.",
+      "offline_operations": [
+        "transport"
+      ],
+      "status": "partial primitive coverage",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D27-v1",
+      "decision": "D27",
+      "authority": "standing",
+      "policy": "Preserve premarket ~11\u201315s acceptable, under30s goal; adopt audit proposed synthetic benchmark 60\u2013120 min, p95 analysis <5s/report <2s as provisional engineering targets, not verified SLO or freshness authority. 20 shadow sessions proposed only after authorization.",
+      "acceptance_and_residual": "Measure receipt-to-display, queue and freshness independently; stale never READY even if fast average; synthetic report counts missing/false confirmations; no profitability claim. Exact freshness budget, final SLO and live shadow access unresolved.",
+      "offline_operations": [],
+      "status": "specification only",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D28-v1",
+      "decision": "D28",
+      "authority": "explicit",
+      "policy": "Whole long zone strictly below internal EQ, short above, within causal named range; EQ midpoint, no tolerance; unknown range or outside approved retest distance WAIT; both families.",
+      "acceptance_and_residual": "Touch/straddle/wrong side fail; anchors and distance residual.",
+      "offline_operations": [
+        "eq"
+      ],
+      "status": "partial primitive coverage",
+      "entry_activation": false
+    },
+    {
+      "rule_id": "C02-D29-v1",
+      "decision": "D29",
+      "authority": "explicit",
+      "policy": "Mandatory HTF contextual zone/obstacle assessment; direct contact supportive; distinct HTF/LTF objects, causal provenance, missing vs empty.",
+      "acceptance_and_residual": "No fabricated OB or duplicate overlap; exact construction/age residual.",
+      "offline_operations": [],
+      "status": "specification only",
+      "entry_activation": false
+    }
+  ]
+}

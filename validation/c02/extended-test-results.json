@@ -1,0 +1,29 @@
+{
+  "checkpoint": "C02 private offline preparation (unpublished)",
+  "original_archive_sha256": "dfe23ea89aa39e86324f2092e91d008283c47dc178478e7e503ca155862b9b3e",
+  "register_sha256": "187376ee87a511ee1981c179720709de9cca3c8122ba80550517cb82d1170776",
+  "original_fixture_count": 70,
+  "additional_parameterized_cases": 73,
+  "pivot_future_suffix_cases": 8,
+  "test_methods": 4,
+  "checks": [
+    {
+      "command": "python validate.py",
+      "returncode": 0,
+      "passed": true,
+      "stdout_tail": "{\n  \"total\": 70,\n  \"passed\": 70,\n  \"failures\": []\n}",
+      "stderr_tail": ""
+    },
+    {
+      "command": "python test_extended.py",
+      "returncode": 0,
+      "passed": true,
+      "stdout_tail": "",
+      "stderr_tail": "test_deferred_and_spec_only_not_entry_active (__main__.C02ExtendedOfflineTests.test_deferred_and_spec_only_not_entry_active) ... ok\ntest_existing_source_fingerprint_and_coverage (__main__.C02ExtendedOfflineTests.test_existing_source_fingerprint_and_coverage) ... ok\ntest_future_suffix_invariance_for_confirmed_pivots (__main__.C02ExtendedOfflineTests.test_future_suffix_invariance_for_confirmed_pivots) ... ok\ntest_independent_synthetic_cases (__main__.C02ExtendedOfflineTests.test_independent_synthetic_cases) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK"
+    }
+  ],
+  "entry_eligibility": false,
+  "transport_activation": false,
+  "remote_branch": "not established (repository inaccessible to authenticated GitHub connector)",
+  "remote_push_verified": false
+}
