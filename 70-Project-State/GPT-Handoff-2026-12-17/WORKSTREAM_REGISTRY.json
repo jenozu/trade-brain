@@ -1,0 +1,127 @@
+{
+  "written": "2026-12-17",
+  "formal_progress": "11/31 non-deferred (A01-A08, B01, B04, B05); nothing newly accepted this session",
+  "status_legend": {
+    "ACCEPTED": "formally accepted by the owner-coordinator process",
+    "VERIFIED_WITH_LIMITS": "independent reviewer ACCEPT-WITH-LIMITS, not formally accepted",
+    "UNVERIFIED_WIP": "committed checkpoint, tests incomplete or not reviewed",
+    "HOLD": "reproduced defect or open blocker",
+    "NOT_STARTED": "no execution"
+  },
+  "workstreams": [
+    {
+      "id": "B02",
+      "repo": "trade-alerts",
+      "pr": "#52 (draft, base main; supersedes #48)",
+      "published_head": "244baec15447b6602c9ae3a2fc1748c0ee4a99b9",
+      "status": "VERIFIED_WITH_LIMITS (isolated synthetic checkpoint only)",
+      "recovery_branches": [
+        {"branch": "recovery/b02-provenance-fix-0ba4b3d", "sha": "0ba4b3deeddb0e98e46311f2e0083156b7205373", "status": "UNVERIFIED (needs review and hosted CI): CRLF provenance test-fixture fix, 2 test files"},
+        {"branch": "recovery/b02-d1-d2-WIP-unverified-cb2be18", "sha": "cb2be18603bcef489a158db2480ea1fc017eb071", "status": "UNVERIFIED_WIP: D-1 and D-2 fixes in src/live_first_runtime.py; D-1 test passed, D-2 pass-after not run"}
+      ],
+      "local_worktrees": ["coord-wt/b02 (coord/b02-acceptance)", "coord-wt/b02-fix (coord/b02-fix)"],
+      "uncommitted": "none",
+      "tests": {"local_full": "1339 passed 1 skipped", "hosted_full": "1340 passed", "focused": 72, "c03_equivalence": "73/73 (from C03 branch on 244baec)", "browser": "6/6 loopback, Chromium 1194", "dashboard_build": "pass"},
+      "ci_note": "hosted at 244baec: windows-provenance FAIL (fixed by 0ba4b3d); journal/perf regression 1340 passed then cancelled by 20-min limit; Barchart cancelled at 15 min",
+      "open_defects": ["D-1 context starved by doomed preview-only strategy job", "D-2 engine/session reset after quiet minute boundary", "full-analysis lease margin 1-4 s (C03)"],
+      "depends_on": [],
+      "blocks": ["B03 reconciliation", "B06 runtime adapter", "B08"],
+      "evidence": "coordinator/evidence/b02/REPORT.md, FIX.md"
+    },
+    {
+      "id": "B03",
+      "repo": "trade-alerts",
+      "pr": "#51 (base PR49 branch), #49 (base superseded B02 a807983), #47 incorporated into #49",
+      "published_head": "9c9461bc480c0f33e14a016b1743f1630c3ce7ba",
+      "status": "HOLD (not accepted)",
+      "recovery_branches": [
+        {"branch": "recovery/b03-verify-f84d850", "sha": "f84d85034c4455786df67542aaf5397e87f5ce10", "status": "UNVERIFIED: fixtures fixed, omitted category fails closed; focused 77/77, related 110/110, preview 6/6"},
+        {"branch": "recovery/b03-recon-trial-WIP-unverified-cc97735", "sha": "cc97735ca7ad46be58f25ec7db5b3349f6b00ee6", "status": "UNVERIFIED_WIP: trial merge of 93dcf09 onto 244baec, no textual conflicts"}
+      ],
+      "uncommitted": "none",
+      "hosted": "6/6 jobs success at 9c9461b (CI does not run the B03 preview suite)",
+      "open_defects": ["evaluated-marker contract with B02 not decided", "strategy-pending wording during warmup", "component not wired into PremarketPanel", "99-test count not reproducible (tests not in repo)"],
+      "depends_on": ["B02 accepted checkpoint"],
+      "evidence": "coordinator/evidence/b03/REPORT.md"
+    },
+    {
+      "id": "B06-A",
+      "repo": "trade-alerts",
+      "pr": "#50 (draft, base feature/b01-premarket-refresh)",
+      "published_head": "e2e7649a03d24c2d1f84483f26bcce235c781206",
+      "status": "HOLD as shared contract; contract v2 candidate below",
+      "recovery_branches": [
+        {"branch": "recovery/b06a-contract-e8d8a26", "sha": "e8d8a266d093abe76b4a20da5f263b404dd74edb", "status": "UNVERIFIED delta (7d6c7b1 reviewed ACCEPT-WITH-LIMITS; e8d8a26 not reviewed); producer unittest 26/26"}
+      ],
+      "uncommitted": "none",
+      "open_defects": ["runtime adapter not built (seams S1-S9)", "original lease is an unauthenticated caller argument: adapter must source it from the immutable B02 publication", "warming_up reason reserved, undefined"],
+      "depends_on": ["B02 accepted checkpoint (for adapter only)"],
+      "evidence": "coordinator/evidence/b06a/REPORT.md, b06-integration/REPORT.md"
+    },
+    {
+      "id": "B06-B",
+      "repo": "topstep",
+      "pr": "#6 (draft, base feat/b07-synthetic-safety)",
+      "published_head": "eb09f0c7cefde2ea9be52b80b6bfae5003f43ce2",
+      "status": "HOLD at published head; fix candidate VERIFIED_WITH_LIMITS",
+      "recovery_branches": [
+        {"branch": "recovery/b06b-fix-c1639d6", "sha": "c1639d631cf8607818aa1b0d01c4cbf48a534726", "status": "VERIFIED_WITH_LIMITS (independent review); local 169/169; hosted push run success"}
+      ],
+      "uncommitted": "none",
+      "open_defects": ["SR-03 renamed final pair", "restart + moved developing level blocked even after Clear (owner decision)", "journal store not atomic across controller instances (blocking before real storage)", "idle old-instance invalidation overwrites newer watermark (blocked state kept)"],
+      "evidence": "coordinator/evidence/b06b, b06b-review"
+    },
+    {
+      "id": "B06-C",
+      "repo": "topstep",
+      "pr": "#7 (draft, base feat/b07-synthetic-safety)",
+      "published_head": "78dc0bf27d1ec0fe745cf727d32b31cdc0bfcd47",
+      "status": "published head HOLD; fix candidate VERIFIED_WITH_LIMITS",
+      "recovery_branches": [
+        {"branch": "recovery/b06c-fix2-067ee81", "sha": "067ee81faa0dbadbdab007f829851f191ae3df0a", "status": "VERIFIED_WITH_LIMITS (independent review); includes 3d9d880; local 150/150; hosted push run success"}
+      ],
+      "uncommitted": "none",
+      "open_defects": ["idle popup fresh after expiry until re-render", "unawaited recheck leftover", "Inspect has no independent expected identity", "C-R04..C-R08 integration gates"],
+      "evidence": "coordinator/evidence/b06c, b06c-review"
+    },
+    {
+      "id": "B06-integration",
+      "repo": "topstep + trade-alerts",
+      "pr": "none",
+      "recovery_branches": [
+        {"repo": "topstep", "branch": "recovery/b06-integration-1060835", "sha": "10608353fdf1d9b48dd64af859c7164e2db49288", "status": "HOLD: hosted CI failed 2 tests on Linux/Node 22; delta a224952..1060835 not independently reviewed; local 226/226"},
+        {"repo": "trade-alerts", "branch": "recovery/b06a-contract-e8d8a26", "sha": "e8d8a266d093abe76b4a20da5f263b404dd74edb", "status": "see B06-A"}
+      ],
+      "reviewed_predecessors": {"topstep": "a224952fae04af8032a82be69deff3b182371850", "trade_alerts": "7d6c7b147cf98940031a728a4fdcb7dc7b081604", "verdict": "ACCEPT-WITH-LIMITS"},
+      "hosted_failure": {"run": "https://github.com/jenozu/topstep/actions/runs/50196804767", "tests": ["tests/b06-integration.test.js:246 a hung lifecycle.apply times out, blocks further actions until it settles, then needs a new Inspect", "a timeout during a hung recheck mid-apply stops all later mutations"]},
+      "owner_decisions": ["O5", "O7", "SR-03", "restart/developing level", "synthetic production limits"],
+      "evidence": "coordinator/evidence/b06-integration, b06-integration-review"
+    },
+    {
+      "id": "B07",
+      "repo": "topstep + trade-brain",
+      "pr": "topstep #5 (published synthetic safety tests 0d3cf80, 126/126 hosted); trade-brain #11 d0ed49af (54-scenario preparation)",
+      "recovery_branches": [
+        {"repo": "topstep", "branch": "recovery/b07-binding-WIP-unverified-448d624", "sha": "448d624ccf44d342190be808dd30ec85374422c6", "status": "UNVERIFIED_WIP: harness files only; hosted push run success (no scenarios inside)"}
+      ],
+      "scenarios_executed": 0,
+      "scenarios_total": 54,
+      "status": "NOT_STARTED for execution; infrastructure partially built",
+      "evidence": "coordinator/evidence/b07/REPORT.md"
+    },
+    {"id": "B08", "status": "NOT_STARTED this session; preparation accepted earlier at Trade Brain PR3 47f1f558bbca379e64410be3bcb7d6250726d0d8; actual acceptance needs owner authorization at the final MVP1 checkpoint"},
+    {"id": "B09", "status": "NOT_STARTED"},
+    {"id": "C03", "repo": "trade-alerts", "pr": "#46", "head": "dbf34f5e0ca89ecab42ce0a38d9346a5f558e54a", "status": "PRESERVED: equivalence fixtures and benchmark harness, no runtime change; optimization waits for a stable B02"},
+    {"id": "D01-D03", "repo": "trade-alerts", "pr": "#45", "head": "e43d9106adf9669d982a23cacfd136bef36c9bf5", "status": "PRESERVED: verified candidate for later integration; open findings F-013, F-015, F-016, F-017, F-024 (owner), F-003 (B02-owned file)"},
+    {"id": "C01", "repo": "trade-brain", "pr": "#5", "status": "BLOCKED_OWNER: D01/D02/D03/D19"},
+    {"id": "deferred", "status": "Barchart, standalone historical backtesting, Trading Coach (D04)"}
+  ],
+  "dependency_order": [
+    "B02 verified fixes -> B02 acceptance",
+    "B02 accepted -> B03 reconciliation; B06 runtime adapter",
+    "B06 integration hosted-CI failure resolved + delta reviewed -> B07 execution",
+    "B06 + B07 + B03 -> B08 (owner-authorized) -> B09"
+  ],
+  "workflow_377647661": "disabled_manually (verified 2026-12-17); quarantined blob 380ef46d626e131233794e4c02a27ac4f20bd6e5 on 12 dev branches; main and 40 other branches still hold the original unsafe blob d446fba4fc684ec3ef98c4859c86c75828fef435 (administrative disablement is the only guard there)",
+  "agents_running": 0
+}
