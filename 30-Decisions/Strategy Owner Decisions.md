@@ -148,3 +148,56 @@ Authority: explicit owner approvals D01–D13, D19, D28–29; standing authoriza
 All 29 IDs reviewed; policy direction selected or explicitly deferred. Not 29 fully resolved algorithms. C02 blockers: protected swing and dealing range anchors; meaningful level significance/age/overlap; delayed reclaim and cluster semantics; multi-candle linkage; OB/IFVG eligibility; executable entry geometry, distance, expiry and rearm; exact stop buffer; minimum room/R and obstacle bypass; target merge/offset. C03/C04/C05: freshness budget, state/event ordering, calendar coverage, benchmark and parity. MVP3: management trigger/allocations, excursion envelope/giveback, simulation assumptions, journal schema. Optional transport/provider/chart/retention and shadow access require separate authorization. Do not invent defaults or declare ENTRY_VALID when mandatory policy/input unavailable.
 
 Coordinator: B03 informational scenario reporting can use independent validated context and explicit blockers. C02 produce versioned rule IDs, independent mirrored/boundary/negative/future-suffix fixtures; do not activate unresolved gates. C03 profile; C04 READY only current ENTRY_VALID; C05 exact contract, causal ordered evidence. No code changes, tests run, provider access, orders, chart activation or merge. Prior privacy restriction superseded; this register is published on the existing draft branch. Preserve existing draft and history. Owner review pass complete; C01 formal closure pending coordinator acceptance and residual disposition. No change to position sizing or trading window.
+
+
+## Normative checkpoint C01-policy-v1.0 — 2026-12-18
+
+This section and the consolidated 2026-12-17 register govern C02. Earlier working-register OPEN/PARTIAL labels, approval requests and alternatives are historical, not current instructions. Explicit owner decisions and later canonical coordinator decisions prevail. Standing authorization is limited to consistent design; it is not implementation acceptance. Source reconciliation: pinned audit H1–H3 crosswalk above (not independent raw-source reread), prior explicit approvals and A05 policy. No new trading parameters selected.
+
+|ID|Policy disposition|Implementation disposition|
+|---|---|---|
+|D01|Approved|Time gate and cadence specified; actual freshness separate|
+|D02|Approved|Hierarchy specified; protected structure and conflict detection unresolved|
+|D03|Approved|Two families only; extra families deferred|
+|D04|Approved direction|Significance, age, overlap and range anchors unresolved|
+|D05|Approved numeric core|Pivot/buffer testable; protected swing and MSS semantics unresolved|
+|D06|Approved numeric core|Immediate sweep testable; delayed reclaim/cluster semantics unresolved|
+|D07|Approved numeric core|Single candle testable; multi-candle linkage deferred|
+|D08|Approved sequence|Full reversal blocked by unresolved anchors/entry geometry|
+|D09|Approved sequence|Full continuation blocked by expiry/entry geometry and failure rules|
+|D10|Approved FVG baseline|Ordinary context FVG need not displacement; entry FVG must link middle candle; actual intersection required; OB/IFVG entry deferred|
+|D11|Approved identity/ranking direction|Tie/incomparability no preference; exact comparable-stage ranking unresolved|
+|D12|Approved|Mandatory checklist; optional indicators only if validated; scores deferred|
+|D13|Approved lifecycle|READY alias only; TTL/distance/rearm unresolved|
+|D14|Standing-authorized|Stop touch distinct; protected selection and continuation failure unresolved|
+|D15|Standing-authorized preservation|25-point cap testable; exact structural buffer unresolved|
+|D16|Standing-authorized direction|Zero–four objectives; merge/offset/priority unresolved|
+|D17|Standing-authorized reporting|Conservative room/R calculation; minimum and bypass unresolved|
+|D18|Standing-authorized preservation|Confirmed sessions; OR/partial/off-session residual|
+|D19|Approved|Signed formula/classification; parity independent|
+|D20|Standing-authorized preservation|A05 governs; parity/calendar verification independent|
+|D21|Standing-authorized read-only|MVP3 trigger/allocation deferred|
+|D22|Standing-authorized reporting|15-minute configurable review only; MVP3 envelope unresolved|
+|D23|Standing-authorized separation|MVP3 simulation assumptions deferred|
+|D24|Standing-authorized evidence policy|MVP3 schema/grouping deferred|
+|D25|Standing-authorized presentation|Later B06 explicit Clear governs existing expired drawings; hide stale report layers does not clear installed drawings|
+|D26|Standing-authorized default|External delivery/AI/recording deferred; later B06 design approval not activation|
+|D27|Standing-authorized engineering proposal|Provisional benchmark targets not accepted SLO; freshness/shadow permission unresolved|
+|D28|Approved strict location|Whole-zone midpoint predicate testable; causal anchors unresolved|
+|D29|Approved contextual requirement|HTF map/obstacles mandatory; direct contact supportive; zone construction/age unresolved|
+
+### Residual decision queue (recommendations, not approvals)
+
+|Residual / IDs|Recommended disposition|Dependency / safe behavior|
+|---|---|---|
+|R1 D04/05/28/29 significance, protected swing, range anchors|Use candidate-linked previously confirmed structural references and typed provenance; require original evidence for exact selection/age/overlap.|C02 independent primitives now; no invented producer or full eligibility.|
+|R2 D06–10 delayed reclaim, cluster, multi-candle, OB/IFVG|Keep immediate sweep and single-candle linked FVG baseline; defer extensions until separate evidence.|C02 baseline fixtures; do not substitute generic zone.|
+|R3 D09/13/14 entry geometry, expiry, rearm, failed continuation|Keep confirmation separate from executable price; require independent new evidence after missed/expired/invalidated; no numerical chase or TTL default.|C02 lifecycle tests now; full eligibility blocked.|
+|R4 D15–17 stop buffer, target merge/offset, minimum room/R, obstacle bypass|Keep strict 25 cap and conservative worst-edge calculations; do not infer universal 2R or stop buffer from examples.|Owner decision only when source evidence insufficient; no ENTRY_VALID.|
+|R5 D18/20/27 calendar, freshness, performance|Reuse A05 and B02/B08 reviewed evidence; no unverified closures, gap exceptions or lease extension. Benchmark targets remain proposals.|B02/B08/C03 owners; no duplicate work.|
+|R6 D21–24 management/replay/journal|Read-only evidence separation; defer exact management triggers, costs, grouping and simulation until MVP3.|No orders, inferred fills or recording.|
+|R7 D25–27 delivery/shadow|Follow later B06 design and separate activation gates; no external transfer or shadow by default.|B06/B07/C04 owners; no activation.|
+
+### C02 contract and acceptance recommendation
+
+Recommend scoped C01 policy acceptance, not closure of all residual algorithms. Pin this register by immutable commit and version; any semantic change requires a new version with decision provenance. C02 may implement independently eligible pure predicates and causal synthetic oracles under assigned ownership, including strict thresholds/equality, mirrored paths, missing inputs, exact identity, event ordering and future-suffix invariance. Positive end-to-end entry fixtures must not assert live eligibility while mandatory definitions remain unresolved; use explicit synthetic supplied references and label conditional predicate results. D10 retest 20th inclusive, D06 10-bar context not TTL; D05 strict beyond buffer; D28 entire zone strict side. No numerical parity or profitability claim. B03 informational reporting can proceed independently; MVP1 integration remains critical path. No application changes, merge or activation.
