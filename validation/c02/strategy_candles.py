@@ -78,6 +78,9 @@ def conditional(bars, *, cutoff, contract, tf, direction, family, level, structu
         if any(full(x) or direction*(x.c-first)<0 for x in b[z+1:h]):
             return result
         result['confirmed']=touches(b[h]) and direction*(b[h].c-first)>0
+        if any(direction*(x.c-first)<0 for x in b[h+1:]):
+            result['confirmed']=False
+            result['state']='INVALIDATED'
     elif family=='continuation':
         if structure(b,a,level,direction,prior_direction)!='BOS' or not displacement(raw,a,direction):
             return result

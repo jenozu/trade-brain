@@ -27,6 +27,8 @@ class StrategyCandles(unittest.TestCase):
             self.assertTrue(good['confirmed'])
             self.assertFalse(good['entry_eligible'])
             self.assertEqual(conditional(b+[replace(b[-1],end=25,receipt=25)],**kw),good)
+            invalid=replace(b[-1],end=25,receipt=25,o=105*d,c=103*d,h=106 if d==1 else -102,l=102 if d==1 else -106)
+            self.assertEqual(conditional(b+[invalid],**{**kw,'cutoff':25})['state'],'INVALIDATED')
             for change in (dict(cutoff=23),dict(htf_direction=-d),dict(htf_assessed=False),dict(level=None),dict(prior_direction=d),dict(indices=(20,21,22,22))):
                 self.assertFalse(conditional(b,**{**kw,**change})['confirmed'])
             for change in (dict(completed=False),dict(contract='MNQM27'),dict(receipt=25)):
