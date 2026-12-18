@@ -1,0 +1,892 @@
+[
+  {
+    "id": "F001",
+    "op": "break",
+    "input": {
+      "d": 1,
+      "close": 1,
+      "level": 0,
+      "known": 1,
+      "at": 1,
+      "completed": true
+    },
+    "expected": false
+  },
+  {
+    "id": "F002",
+    "op": "break",
+    "input": {
+      "d": 1,
+      "close": 2,
+      "level": 0,
+      "known": 1,
+      "at": 1,
+      "completed": true
+    },
+    "expected": true
+  },
+  {
+    "id": "F003",
+    "op": "break",
+    "input": {
+      "d": 1,
+      "close": 0,
+      "level": 0,
+      "known": 1,
+      "at": 1,
+      "completed": true
+    },
+    "expected": false
+  },
+  {
+    "id": "F004",
+    "op": "break",
+    "input": {
+      "d": 1,
+      "close": 2,
+      "level": 0,
+      "known": 2,
+      "at": 1,
+      "completed": true
+    },
+    "expected": false
+  },
+  {
+    "id": "F005",
+    "op": "sweep",
+    "input": {
+      "d": 1,
+      "level": 0,
+      "extreme": 0,
+      "close": 1,
+      "known": 1,
+      "at": 1
+    },
+    "expected": false
+  },
+  {
+    "id": "F006",
+    "op": "sweep",
+    "input": {
+      "d": 1,
+      "level": 0,
+      "extreme": -1,
+      "close": 1,
+      "known": 1,
+      "at": 1
+    },
+    "expected": true
+  },
+  {
+    "id": "F007",
+    "op": "retest",
+    "input": {
+      "d": 1,
+      "age": 0,
+      "penetration": 1,
+      "close": 1,
+      "far": 0,
+      "previous_full": false
+    },
+    "expected": false
+  },
+  {
+    "id": "F008",
+    "op": "retest",
+    "input": {
+      "d": 1,
+      "age": 1,
+      "penetration": 1,
+      "close": 1,
+      "far": 0,
+      "previous_full": false
+    },
+    "expected": true
+  },
+  {
+    "id": "F009",
+    "op": "retest",
+    "input": {
+      "d": 1,
+      "age": 20,
+      "penetration": 1,
+      "close": 1,
+      "far": 0,
+      "previous_full": false
+    },
+    "expected": true
+  },
+  {
+    "id": "F010",
+    "op": "retest",
+    "input": {
+      "d": 1,
+      "age": 21,
+      "penetration": 1,
+      "close": 1,
+      "far": 0,
+      "previous_full": false
+    },
+    "expected": false
+  },
+  {
+    "id": "F011",
+    "op": "risk",
+    "input": {
+      "d": 1,
+      "edge": 100,
+      "stop": 0
+    },
+    "expected": true
+  },
+  {
+    "id": "F012",
+    "op": "risk",
+    "input": {
+      "d": 1,
+      "edge": 101,
+      "stop": 0
+    },
+    "expected": false
+  },
+  {
+    "id": "F013",
+    "op": "room",
+    "input": {
+      "d": 1,
+      "edge": 80,
+      "stop": 0,
+      "obstacle": 132
+    },
+    "expected": "13/20"
+  },
+  {
+    "id": "F014",
+    "op": "stop",
+    "input": {
+      "d": 1,
+      "extreme": 0,
+      "stop": 0
+    },
+    "expected": true
+  },
+  {
+    "id": "F015",
+    "op": "fvg",
+    "input": {
+      "d": 1,
+      "third": 1,
+      "first": 0,
+      "linked": true,
+      "completed": true,
+      "known": 3,
+      "at": 3
+    },
+    "expected": true
+  },
+  {
+    "id": "F016",
+    "op": "fvg",
+    "input": {
+      "d": 1,
+      "third": 0,
+      "first": 0,
+      "linked": true,
+      "completed": true,
+      "known": 3,
+      "at": 3
+    },
+    "expected": false
+  },
+  {
+    "id": "F017",
+    "op": "excursion",
+    "input": {
+      "d": 1,
+      "entry": 0,
+      "favorable": 10,
+      "adverse": -4
+    },
+    "expected": [
+      10,
+      4
+    ]
+  },
+  {
+    "id": "F018",
+    "op": "snr",
+    "input": {
+      "delta": 5,
+      "atr": 4,
+      "completed": true
+    },
+    "expected": 0
+  },
+  {
+    "id": "F019",
+    "op": "snr",
+    "input": {
+      "delta": 6,
+      "atr": 4,
+      "completed": true
+    },
+    "expected": 1
+  },
+  {
+    "id": "F020",
+    "op": "pivot",
+    "input": {
+      "d": 1,
+      "n": 2,
+      "i": 2,
+      "values": [
+        0,
+        1,
+        3,
+        1,
+        0,
+        99
+      ],
+      "known": 3
+    },
+    "expected": false
+  },
+  {
+    "id": "F021",
+    "op": "pivot",
+    "input": {
+      "d": 1,
+      "n": 2,
+      "i": 2,
+      "values": [
+        0,
+        1,
+        3,
+        1,
+        0,
+        99
+      ],
+      "known": 4
+    },
+    "expected": true
+  },
+  {
+    "id": "F022",
+    "op": "pivot",
+    "input": {
+      "d": 1,
+      "n": 2,
+      "i": 2,
+      "values": [
+        0,
+        1,
+        3,
+        1,
+        0,
+        99
+      ],
+      "known": 5
+    },
+    "expected": true
+  },
+  {
+    "id": "F023",
+    "op": "eq",
+    "input": {
+      "d": 1,
+      "range": [
+        0,
+        10
+      ],
+      "zone": [
+        1,
+        4
+      ]
+    },
+    "expected": true
+  },
+  {
+    "id": "F024",
+    "op": "eq",
+    "input": {
+      "d": 1,
+      "range": [
+        0,
+        10
+      ],
+      "zone": [
+        1,
+        5
+      ]
+    },
+    "expected": false
+  },
+  {
+    "id": "F025",
+    "op": "displacement",
+    "input": {
+      "d": 1,
+      "open": 0,
+      "close": 20,
+      "high": 25,
+      "low": -5,
+      "atr": 25,
+      "median": 10
+    },
+    "expected": true
+  },
+  {
+    "id": "F026",
+    "op": "break",
+    "input": {
+      "d": -1,
+      "close": -1,
+      "level": 0,
+      "known": 1,
+      "at": 1,
+      "completed": true
+    },
+    "expected": false
+  },
+  {
+    "id": "F027",
+    "op": "break",
+    "input": {
+      "d": -1,
+      "close": -2,
+      "level": 0,
+      "known": 1,
+      "at": 1,
+      "completed": true
+    },
+    "expected": true
+  },
+  {
+    "id": "F028",
+    "op": "break",
+    "input": {
+      "d": -1,
+      "close": 0,
+      "level": 0,
+      "known": 1,
+      "at": 1,
+      "completed": true
+    },
+    "expected": false
+  },
+  {
+    "id": "F029",
+    "op": "break",
+    "input": {
+      "d": -1,
+      "close": -2,
+      "level": 0,
+      "known": 2,
+      "at": 1,
+      "completed": true
+    },
+    "expected": false
+  },
+  {
+    "id": "F030",
+    "op": "sweep",
+    "input": {
+      "d": -1,
+      "level": 0,
+      "extreme": 0,
+      "close": -1,
+      "known": 1,
+      "at": 1
+    },
+    "expected": false
+  },
+  {
+    "id": "F031",
+    "op": "sweep",
+    "input": {
+      "d": -1,
+      "level": 0,
+      "extreme": 1,
+      "close": -1,
+      "known": 1,
+      "at": 1
+    },
+    "expected": true
+  },
+  {
+    "id": "F032",
+    "op": "retest",
+    "input": {
+      "d": -1,
+      "age": 0,
+      "penetration": 1,
+      "close": -1,
+      "far": 0,
+      "previous_full": false
+    },
+    "expected": false
+  },
+  {
+    "id": "F033",
+    "op": "retest",
+    "input": {
+      "d": -1,
+      "age": 1,
+      "penetration": 1,
+      "close": -1,
+      "far": 0,
+      "previous_full": false
+    },
+    "expected": true
+  },
+  {
+    "id": "F034",
+    "op": "retest",
+    "input": {
+      "d": -1,
+      "age": 20,
+      "penetration": 1,
+      "close": -1,
+      "far": 0,
+      "previous_full": false
+    },
+    "expected": true
+  },
+  {
+    "id": "F035",
+    "op": "retest",
+    "input": {
+      "d": -1,
+      "age": 21,
+      "penetration": 1,
+      "close": -1,
+      "far": 0,
+      "previous_full": false
+    },
+    "expected": false
+  },
+  {
+    "id": "F036",
+    "op": "risk",
+    "input": {
+      "d": -1,
+      "edge": -100,
+      "stop": 0
+    },
+    "expected": true
+  },
+  {
+    "id": "F037",
+    "op": "risk",
+    "input": {
+      "d": -1,
+      "edge": -101,
+      "stop": 0
+    },
+    "expected": false
+  },
+  {
+    "id": "F038",
+    "op": "room",
+    "input": {
+      "d": -1,
+      "edge": -80,
+      "stop": 0,
+      "obstacle": -132
+    },
+    "expected": "13/20"
+  },
+  {
+    "id": "F039",
+    "op": "stop",
+    "input": {
+      "d": -1,
+      "extreme": 0,
+      "stop": 0
+    },
+    "expected": true
+  },
+  {
+    "id": "F040",
+    "op": "fvg",
+    "input": {
+      "d": -1,
+      "third": -1,
+      "first": 0,
+      "linked": true,
+      "completed": true,
+      "known": 3,
+      "at": 3
+    },
+    "expected": true
+  },
+  {
+    "id": "F041",
+    "op": "fvg",
+    "input": {
+      "d": -1,
+      "third": 0,
+      "first": 0,
+      "linked": true,
+      "completed": true,
+      "known": 3,
+      "at": 3
+    },
+    "expected": false
+  },
+  {
+    "id": "F042",
+    "op": "excursion",
+    "input": {
+      "d": -1,
+      "entry": 0,
+      "favorable": -10,
+      "adverse": 4
+    },
+    "expected": [
+      10,
+      4
+    ]
+  },
+  {
+    "id": "F043",
+    "op": "snr",
+    "input": {
+      "delta": -5,
+      "atr": 4,
+      "completed": true
+    },
+    "expected": 0
+  },
+  {
+    "id": "F044",
+    "op": "snr",
+    "input": {
+      "delta": -6,
+      "atr": 4,
+      "completed": true
+    },
+    "expected": -1
+  },
+  {
+    "id": "F045",
+    "op": "pivot",
+    "input": {
+      "d": -1,
+      "n": 2,
+      "i": 2,
+      "values": [
+        0,
+        -1,
+        -3,
+        -1,
+        0,
+        -99
+      ],
+      "known": 3
+    },
+    "expected": false
+  },
+  {
+    "id": "F046",
+    "op": "pivot",
+    "input": {
+      "d": -1,
+      "n": 2,
+      "i": 2,
+      "values": [
+        0,
+        -1,
+        -3,
+        -1,
+        0,
+        -99
+      ],
+      "known": 4
+    },
+    "expected": true
+  },
+  {
+    "id": "F047",
+    "op": "pivot",
+    "input": {
+      "d": -1,
+      "n": 2,
+      "i": 2,
+      "values": [
+        0,
+        -1,
+        -3,
+        -1,
+        0,
+        -99
+      ],
+      "known": 5
+    },
+    "expected": true
+  },
+  {
+    "id": "F048",
+    "op": "eq",
+    "input": {
+      "d": -1,
+      "range": [
+        0,
+        10
+      ],
+      "zone": [
+        6,
+        9
+      ]
+    },
+    "expected": true
+  },
+  {
+    "id": "F049",
+    "op": "eq",
+    "input": {
+      "d": -1,
+      "range": [
+        0,
+        10
+      ],
+      "zone": [
+        5,
+        9
+      ]
+    },
+    "expected": false
+  },
+  {
+    "id": "F050",
+    "op": "displacement",
+    "input": {
+      "d": -1,
+      "open": 20,
+      "close": 0,
+      "high": 25,
+      "low": -5,
+      "atr": 25,
+      "median": 10
+    },
+    "expected": true
+  },
+  {
+    "id": "F051",
+    "op": "sequence",
+    "input": {
+      "family": "reversal",
+      "times": [
+        1,
+        2,
+        2,
+        3
+      ],
+      "linked": true,
+      "asof": 4
+    },
+    "expected": true
+  },
+  {
+    "id": "F052",
+    "op": "sequence",
+    "input": {
+      "family": "reversal",
+      "times": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "linked": true,
+      "asof": 4
+    },
+    "expected": false
+  },
+  {
+    "id": "F053",
+    "op": "sequence",
+    "input": {
+      "family": "continuation",
+      "times": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "linked": true,
+      "asof": 4
+    },
+    "expected": true
+  },
+  {
+    "id": "F054",
+    "op": "sequence",
+    "input": {
+      "family": "continuation",
+      "times": [
+        1,
+        1,
+        3,
+        4
+      ],
+      "linked": true,
+      "asof": 4
+    },
+    "expected": false
+  },
+  {
+    "id": "F055",
+    "op": "sequence",
+    "input": {
+      "family": "continuation",
+      "times": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "linked": true,
+      "asof": 3
+    },
+    "expected": false
+  },
+  {
+    "id": "F056",
+    "op": "window",
+    "input": {
+      "ts": "2026-12-17T14:30:00+00:00"
+    },
+    "expected": true
+  },
+  {
+    "id": "F057",
+    "op": "window",
+    "input": {
+      "ts": "2026-12-17T15:30:00+00:00"
+    },
+    "expected": false
+  },
+  {
+    "id": "F058",
+    "op": "window",
+    "input": {
+      "ts": "2026-07-01T13:30:00+00:00"
+    },
+    "expected": true
+  },
+  {
+    "id": "F059",
+    "op": "alignment",
+    "input": {
+      "values": [
+        1,
+        1,
+        1
+      ]
+    },
+    "expected": "aligned"
+  },
+  {
+    "id": "F060",
+    "op": "alignment",
+    "input": {
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "expected": "neutral"
+  },
+  {
+    "id": "F061",
+    "op": "alignment",
+    "input": {
+      "values": [
+        1,
+        0,
+        1
+      ]
+    },
+    "expected": "mixed"
+  },
+  {
+    "id": "F062",
+    "op": "alignment",
+    "input": {
+      "values": [
+        1,
+        null,
+        1
+      ]
+    },
+    "expected": null
+  },
+  {
+    "id": "F063",
+    "op": "ordering",
+    "input": {
+      "submit": 1,
+      "receipt": 3,
+      "observation": 2
+    },
+    "expected": false
+  },
+  {
+    "id": "F064",
+    "op": "ordering",
+    "input": {
+      "submit": 1,
+      "receipt": 1,
+      "observation": 2
+    },
+    "expected": true
+  },
+  {
+    "id": "F065",
+    "op": "ambiguous",
+    "input": {
+      "stop": true,
+      "target": true
+    },
+    "expected": null
+  },
+  {
+    "id": "F066",
+    "op": "ready",
+    "input": {},
+    "expected": false
+  },
+  {
+    "id": "F067",
+    "op": "transport",
+    "input": {},
+    "expected": false
+  },
+  {
+    "id": "F068",
+    "op": "displacement",
+    "input": {
+      "atr": null,
+      "median": 1
+    },
+    "expected": null
+  },
+  {
+    "id": "F069",
+    "op": "risk",
+    "input": {
+      "stop": null
+    },
+    "expected": null
+  },
+  {
+    "id": "F070",
+    "op": "eq",
+    "input": {
+      "range": null
+    },
+    "expected": null
+  }
+]

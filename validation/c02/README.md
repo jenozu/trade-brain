@@ -1,0 +1,5 @@
+# C02 deterministic validation — recovered checkpoint
+
+Owner visibility override: 8b2eaa7050058a48430306efd4aa38d4f5e94ba0. Historical confidentiality and unpublished-status statements in the recovered evidence are superseded; they describe the original execution only. C01-source-snapshot.md is the exact historical source input for reproducibility, not a replacement for C01 PR5's canonical register. No actual market data, credentials, personal account information or provider records included.
+
+Run `python validate.py` and `python test_extended.py` from this directory (Python 3.9+ with IANA timezone data). The only code portability change to the recovered tests is the relative register path. Original local evidence: 70/70 fixtures, 73 additional parameterized cases, eight future-suffix subcases and four unittest methods passed. Counts overlap in scope, not a production acceptance claim. All entry and transport gates remain disabled. See historical handoffs for unresolved definitions and dependencies.
