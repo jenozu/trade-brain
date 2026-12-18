@@ -151,6 +151,11 @@ Owner explicitly authorizes public development and publication of project-owned 
 
 Optimize for completed, integrated, verified releases rather than concurrent activity. Schedule by dependency eligibility and critical path; assign one owner per shared defect, pin accepted interfaces and exact checkpoints, avoid speculative integration and redundant CI, and resume eligible dependent work after acceptance. Concurrency is adaptive, not a fixed limit. Prioritize MVP1 closure; independently eligible work may finish without competing for critical-path resources. Apply execution fallback through connector and narrowly scoped hosted verification when local execution fails. Preserve all acceptance, security and activation gates. No additional feature workstreams until MVP1 integration is stabilized.
 
+
+## Owner decision — B02 quiet-minute continuity (2026-12-18)
+
+Owner explicitly approved conditional quiet-minute continuity following independent review PR13 at d9b9c703d83e5a06686a656a8827a2a1fb909d2a. Preserve internal analytical state during healthy observation gaps; atomically withhold expired/unverified outputs, preserve original expiry and all freshness/authorization bounds, require causal fresh evidence before resuming publication, and reset/rewarm on true unhealthy state. No stale chart mutation, lease renewal, threshold relaxation or live activation authorized. Optional full-analysis admission optimization remains deferred. B02 successor PR56 requires exact-checkpoint verification and independent acceptance; this decision alone does not complete B02 or authorize merge.
+
 ## Phase A — Finish active work and protect the project
 
 - [x] A01 — Establish Trade Brain, original strategy/SNR sources, three MVP milestones, exact checkpoint registry.
