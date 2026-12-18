@@ -206,3 +206,12 @@ Optimize for completed, integrated, verified releases rather than concurrent act
 6. Continue C and D after the previous acceptance gates, reusing existing implementation. Do not equate feature count with readiness.
 
 Every task closure updates this file and the relevant detailed evidence note. This checklist supersedes older sequencing instructions where they conflict; the original requirements, owner-approved rules and audit criteria remain authoritative.
+
+
+## B07 successor checkpoint — 2026-12-18
+
+Topstep `qa/b07-adapter-bindings-successor` corrected implementation/evidence is pushed at `28c5d4879d0f04ebd7e5ccfe728627f224202acd`, following T09 binding correction `3d402100d702f4d720b80cf7ab570622c02b88e3`. The real `purpose: historical_report` T09 input is rejected as `STOPPED/UNKNOWN_SCHEMA_OR_PURPOSE` with zero calls and no mutation; A01/A02/A13/A15/T09 observed **19/19 with boundary_gaps=0**. Local B06 lifecycle/interface regression is **111 passed, 0 failed, 0 skipped**; B06 implementation pin `8d07e14c028c3175448785a69c6ccfcef96327b3` and persisted documentation tip `08cf0847a25caa53b0882ce1c341325112461786` are recorded separately. The exact producer, consumer baseline, PR13 and oracle pins remain `d64969a27bc726b88d56b6c8519c505745484380`, `42dc89c9e7eb081ba95ab27ad1b3aa40a00948df`, `0880f05feb8dac2762570e983df46ca8b836dcb9` and `d0ed49af16b4f651b5986b01dddebb6463dfb469`.
+
+This is a focused synthetic QA/evidence checkpoint only. B07 remains unchecked: P05/P08 category-scoped bindings, F04 owned-remove fault injection, F09 Restore wiring, a frozen paired candidate and the 54-scenario/all-variant run remain outstanding. The eight-versus-eleven discrepancy is reconciled conservatively: eight current-context session lines are observed when structural authority is unavailable; the prior eleven-line trace came from an invalid relabelled-current probe and is not accepted. No checklist count changes, main merge, live connectivity or production activation are authorized.
+
+**Next action:** obtain the approved paired producer/consumer seams, freeze exact SHAs and manifest, then execute the original 54-case oracle and required variants once. Continue B08 preparation and B09 documentation only as independently eligible work; do not claim B08/B09 acceptance from preparation evidence.

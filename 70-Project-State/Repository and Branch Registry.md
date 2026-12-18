@@ -44,3 +44,21 @@ PR38 targets PR37 branch; PR36 targets PR28; other listed PRs target main. PR37 
 No distinct signed-SNR remediation branch visible in the branch search on 2026-12-15 (search paginated; absence is not proof of nonexistence). Runtime inspected at PR38 still uses UTC full buckets. Obtain published fix SHA from assigned agent before treating remediation as implemented. Historical local-only Windows integration and owner reports are not remote branches.
 
 Verification evidence: [[Current System State]], [[SNR Verification Findings]], [[Windows Local Acceptance]]. Default branch status and candidate status must never be conflated.
+
+
+## B06/B07 successor dependency manifest — 2026-12-18
+
+The following exact synthetic QA pins are recorded for coordination only; they are not a main-branch merge or release manifest:
+
+| Dependency | Exact ref/SHA | Role and status |
+|---|---|---|
+| Trade Alerts producer | `d64969a27bc726b88d56b6c8519c505745484380` | Pinned producer candidate; synthetic only |
+| Topstep consumer baseline | `42dc89c9e7eb081ba95ab27ad1b3aa40a00948df` | Consumer/integration baseline; unmerged |
+| Topstep B06 implementation | `8d07e14c028c3175448785a69c6ccfcef96327b3` | Incorporated lifecycle/privacy implementation; hosted B06 closure separately evidenced |
+| Topstep B06 persisted branch tip | `08cf0847a25caa53b0882ce1c341325112461786` | Documentation/provenance tip on `qa/b06-negative-control-76e13ef` |
+| Topstep B07 corrected successor | `28c5d4879d0f04ebd7e5ccfe728627f224202acd` | Draft PR15, focused QA evidence only |
+| B07 corrected T09 implementation | `3d402100d702f4d720b80cf7ab570622c02b88e3` | Valid historical-purpose rejection binding |
+| Trade Brain PR13 | `0880f05feb8dac2762570e983df46ca8b836dcb9` | Coordination/review pin |
+| B07 oracle | `d0ed49af16b4f651b5986b01dddebb6463dfb469` | Original 54-case/130-variant oracle; unchanged |
+
+B06 hosted focused closure is run `50341728243` / job `155295767504` with 68/68 focused and 237/237 full checks, zero failures/skips. Topstep’s incorporated local B06 focused lifecycle/interface rerun is 111/111. The paired candidate remains unfrozen and `combinedCandidate` is null; P05/P08/F04/F09 bindings and the full 54-case execution remain gated. Preserve exact pins, fail-closed behavior, and no live endpoint/permission activation.
