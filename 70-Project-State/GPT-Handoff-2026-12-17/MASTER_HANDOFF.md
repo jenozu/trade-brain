@@ -162,3 +162,31 @@ Local worktrees still exist under `$Root\coord-wt\` (branches `coord/*`); the ma
 - GitHub billing: private allowance ran out; public repos run on free minutes. Check a failed job
   has steps before reading it as a test failure.
 - Rate limits (5-hour) interrupted agents once; their work was saved and resumed cleanly.
+
+
+## 8. Published handoff
+
+Trade Brain branch `handoff/gpt-coordinator-2026-12-17` @ 9846a5e34e66092c37ec5ec213eeac4e35c470aa, folder `70-Project-State/GPT-Handoff-2026-12-17/`:
+https://github.com/jenozu/trade-brain/tree/handoff/gpt-coordinator-2026-12-17/70-Project-State/GPT-Handoff-2026-12-17
+
+## 9. Final state at shutdown
+
+- All subagents have finished. No background test, search or server process of theirs was left running.
+  One orphaned root-level `find` for a probe file, started by the B02 verification agent, was found
+  after the handoff and terminated. Keep file searches inside project folders and worktrees.
+- Every coordinator worktree has zero uncommitted files. The only uncommitted change is the owner's
+  `src/live_first_app.py` in the main trade-alerts checkout (not ours; leave it).
+- Outstanding subagent work (stopped or never started; nothing will continue by itself):
+
+| Origin | Outstanding |
+|---|---|
+| B02 fix (`cb2be18`) | D-2 pass-after run, focused set (expect 74), CRLF provenance group, full suite, independent review |
+| B02 verification (`0ba4b3d`) | independent review and hosted CI of the provenance fix |
+| B03 (`f84d850`) | independent review; reconciliation after accepted B02; evaluated marker; PremarketPanel wiring |
+| B06 integration (`1060835`, `e8d8a26`) | two failing hosted timeout tests; independent review of the final delta |
+| B07 (`448d624`) | `lib/rig.js`, scenario files, `run.js`, browser checks; 0 of 54 executed |
+| B08 / B09 | not started |
+
+- Left on disk, harmless: virtual environments and `node_modules` inside `$Root/coord-wt/`, a partial
+  Playwright `chromium-1208` download in the user's `ms-playwright` cache (may hold a stale `__dirlock`),
+  and older temporary worktrees from earlier sessions listed by `git worktree list`.
