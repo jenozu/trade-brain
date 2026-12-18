@@ -1,0 +1,25 @@
+name: C02 offline validation
+on:
+  push:
+    branches: [docs/c02-deterministic-validation]
+    paths:
+      - 'validation/c02/**'
+      - '.github/workflows/c02-offline.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Execute offline fixtures
+        working-directory: validation/c02
+        run: |
+          set -euo pipefail
+          python3 validate.py
+          python3 test_extended.py
+          python3 test_candle_primitives.py
+          python3 test_evidence.py
