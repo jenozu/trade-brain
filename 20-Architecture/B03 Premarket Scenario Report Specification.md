@@ -180,3 +180,10 @@ Existing analysis mapped to frozen B01 report projection, independent context, s
 24 deterministic acceptance cases specified, not executed; no application code, CI, provider, transport, recording or strategy changes.
 Blockers: accepted B02 implementation pin (B01 now accepted), C01 unresolved policy and candidate-level causal evidence, B06 original lease/provenance for any future chart use.
 Next: Coordinator review, reconcile dependency contracts, authorize isolated implementation only; no merge or live reliance.
+
+
+## Owner-approved SNR presentation amendment — 2026-12-17
+
+Owner-approved 2026-12-17 SNR presentation amendment (B03): replace proposed diverging bars with six fixed compact cards, ordered 1M, 5M, 15M, 30M, 1H, 4H; six across wide desktop, 3 columns × 2 rows smaller screens. Signed two-decimal values; classify unrounded values using strict +1.25/-1.25 thresholds, neutral inclusive; green/red/grey and explicit labels. Distinguish stale/provisional/unavailable, retain HTF/LTF momentum and independent entry confirmation status. Reuse original dashboard frame-grid where practical; no calculation, contract, strategy or activation changes. B03 dashboard owner (Trade Alerts PR51) implements on isolated branch, reconciles with accepted B02 before wiring; responsive desktop/mobile screenshots and boundary/state tests required. Specification amendment in Trade Brain PR9; no merge or completion authorized.
+
+Acceptance: test exact ±1.25 and values immediately outside, signed rounding without reclassification, zero, missing/nonfinite values, stale and provisional states, fixed positions, responsive widths, and no SNR-only entry confirmation. Historical report readings retain as-of identity and never imply current readiness. Capture sanitized synthetic desktop/mobile screenshots. This amendment supersedes any conflicting visualization proposal.
