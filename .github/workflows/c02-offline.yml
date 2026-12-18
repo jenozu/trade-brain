@@ -24,3 +24,4 @@ jobs:
           python3 test_candle_primitives.py
           python3 test_evidence.py
           python3 test_strategy_candles.py
+          python3 test_policy_boundaries.py
