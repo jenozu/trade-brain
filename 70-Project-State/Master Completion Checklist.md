@@ -146,6 +146,11 @@ All six B06 design decisions explicitly approved and recorded in [[B06 Owner Des
 
 Owner explicitly authorizes public development and publication of project-owned strategy documentation, C01 decisions, C02 rules, validators, synthetic fixtures and sanitized evidence in existing trade-brain, trade-alerts and topstep repositories. All three verified public with push access. This supersedes prior private-destination requirements and historical privacy status statements for these artifacts. Do not request a private repository or block development on visibility. Exclude credentials, personal/account information, third-party restricted data and raw provider records; existing security, merge, live activation and acceptance gates remain unchanged. C01/C02 should publish recovered work on isolated authorized branches and continue eligible work. Owner intends to revisit visibility after completion; public history may remain copied externally.
 
+
+## Coordinator scheduling policy — 2026-12-18
+
+Optimize for completed, integrated, verified releases rather than concurrent activity. Schedule by dependency eligibility and critical path; assign one owner per shared defect, pin accepted interfaces and exact checkpoints, avoid speculative integration and redundant CI, and resume eligible dependent work after acceptance. Concurrency is adaptive, not a fixed limit. Prioritize MVP1 closure; independently eligible work may finish without competing for critical-path resources. Apply execution fallback through connector and narrowly scoped hosted verification when local execution fails. Preserve all acceptance, security and activation gates. No additional feature workstreams until MVP1 integration is stabilized.
+
 ## Phase A — Finish active work and protect the project
 
 - [x] A01 — Establish Trade Brain, original strategy/SNR sources, three MVP milestones, exact checkpoint registry.
