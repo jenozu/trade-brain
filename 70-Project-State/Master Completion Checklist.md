@@ -206,3 +206,9 @@ Optimize for completed, integrated, verified releases rather than concurrent act
 6. Continue C and D after the previous acceptance gates, reusing existing implementation. Do not equate feature count with readiness.
 
 Every task closure updates this file and the relevant detailed evidence note. This checklist supersedes older sequencing instructions where they conflict; the original requirements, owner-approved rules and audit criteria remain authoritative.
+
+## B07 synthetic freeze handoff — 2026-12-19
+
+Topstep successor branch `qa/b07-adapter-bindings-successor` now has a synthetic-only paired freeze at Topstep/QA `e6288030d6930117f7ff674c3db1f1d49e4c7ce4`, producer `d64969a27bc726b88d56b6c8519c505745484380`, and adapter implementation `71906e4b0beb06d8f6f6ece2985c57520b30eef2`; freeze commit `9cdd86bf415d9680ceea5e1c7fa6630d1ebb2ed4`. Local pinned B06/B07 verification is 131/131 with zero failures/skips and all 12 gated case families exercised.
+
+This does **not** close B07: the independent 54-scenario/130-variant verifier still lacks raw per-variant chart/permit/journal evidence for the 42 bounded probes, so no normalized 130-variant acceptance is claimed. B08 remains unchecked because its approved procedure requires actual final-checkpoint Windows owner acceptance (launch/stop, ProjectX simulation, SNR/reconnect/rollover, performance, and owner-controlled interruption). B09 remains pending independent review. No merge, live activation, or production connectivity is authorized by this handoff.
