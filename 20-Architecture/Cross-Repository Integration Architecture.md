@@ -8,6 +8,8 @@ tags: [mnq, live-first]
 ---
 # Cross-Repository Integration Architecture
 
+> Current status (2026-12-16): accepted A07 PR43 39a1fd38c4bd449e0ad5f8d20e999ef48ca2bc9b includes A04 contextual runtime and A06. P03 desktop and P04 offline are separately accepted; producer original lease/timestamp/ordering/provenance and authorized transport remain B06 gaps. Older PR37/38 status below is historical. See [[Repository and Branch Registry]] and [[TopstepX Integration Status]]. D04 coach deferred; D05 ends at analytics.
+
 Local Windows personal PC, 32 GB RAM; no current VPS. Python engine + loopback browser dashboard; read-only ProjectX REST warmup/completed reconciliation and MarketHub observations. Exact MNQ contract and rollover metadata, UTC internally, ET sessions; no NQ substitution. Deterministic numeric authority in trade-alerts, no automated orders, positions, account management or inferred fills. 
 
 ```text

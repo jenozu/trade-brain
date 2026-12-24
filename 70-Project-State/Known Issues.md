@@ -8,6 +8,24 @@ tags: [mnq, live-first]
 ---
 # Known Issues
 
+**Current A07 baseline (2026-12-16):** [Trade Alerts draft PR43](https://github.com/jenozu/trade-alerts/pull/43), `integration/live-first-mvp1-combined` @ `39a1fd38c4bd449e0ad5f8d20e999ef48ca2bc9b`. Accepted synthetic/mock foundation, not merged, not live/Windows release acceptance. All 15 applicable hosted workflows passed; see [[Master Completion Checklist]] for exact evidence. New MVP1 application work starts at this SHA unless the coordinator accepts a successor. Do not branch from old main or isolated component heads.
+
+**Current verdict: NO-GO for live reliance.** Resolved at accepted synthetic scope: A02/A05 six-sample signed SNR remediation and policy, A03 independent levels, A04 runtime sidecar wiring, A06 containment/hardening, A07 merged-in-draft runtime conflict resolution and combined synthetic CI. These do not close all original audit findings or establish actual Windows/provider acceptance.
+
+| Scope | Remaining |
+|---|---|
+| MVP1 | B01 timestamped premarket refresh; B02 independent current SNR/context through warmup and calendar implementation; B03 supported report; B06 producer lease/timestamp/sequence/revision/response metadata and provenance plus approved transport; B07 integrated chart safety; B08 final Windows, reconnect/gaps/rollover/currentness and timing; B09 audit/owner review |
+| MVP2 | C01 decisions, C02 planner/audit positive and negative paths, C03 sustained latency/freshness, C04 PR41 discipline, C05 continuous monitoring, C06 alerts, C07 practice/review |
+| MVP3 | D01 storage/replay, D02 journal, D03 analytics, D05 integrated review, D06/D07 final audit and release; existing implementations need verification |
+| Deferred | Barchart, batch historical backtesting, D04 coach-specific development; preserve shared tests |
+| Cross-cutting | A06-FU01–09, lockfiles and LF reproducibility by release, historical artifact/privacy and permission limitations, no unauthorized recording |
+
+Original audit PR35 remains independent evidence (24 findings; F-001 recovery, F-002–004 and F-008–011 strategy, F-013–017/F-024 review, F-021 browser synchronization, plus all other applicable findings). Do not mark individual audit IDs resolved solely from green CI. D06 must classify exact-ref resolved/deferred/blocked and preserve shared safety. Exact MNQ, completed/provisional separation, observed-only context, conservative seed validation, zero unexplained omissions, disabled ATR-only exception, atomic publication, original provider expiry and no retained lease renewal remain binding. Manual execution only; no unauthorized provider recording, network, account/order operations or actual chart changes. Preserve A06 hardening and the quarantined VPS workflow.
+
+## Historical record — superseded where inconsistent (preserved)
+
+The material below records earlier observations or assignments. Do not use it to select the current baseline, task status or operating instructions; the current section and [[Master Completion Checklist]] control.
+
 **Operational update 2026-12-16:** [[Master Completion Checklist]] is the current task order, latest exact-head evidence and agent naming reference for all three MVPs. Earlier checkpoint descriptions below are retained for provenance; use the checklist for current PR39/40/41 and P03 status. Full requirements and safety gates remain unchanged.
 
 Release verdict: **NO-GO for live trading reliance** as of 2026-12-15. [Independent audit #35](https://github.com/jenozu/trade-alerts/pull/35) pinned PR34; reported 24 open findings (17 P1, 7 P2), no verified production fixes at audit checkpoint. Read [findings](https://github.com/jenozu/trade-alerts/blob/3f31489a64632961821602c8b4c231096d5f0b1c/docs/audit/FINDINGS_REGISTER.md), [remediation plan](https://github.com/jenozu/trade-alerts/blob/3f31489a64632961821602c8b4c231096d5f0b1c/docs/audit/REMEDIATION_MASTER_PLAN.md), [reverification](https://github.com/jenozu/trade-alerts/blob/3f31489a64632961821602c8b4c231096d5f0b1c/docs/audit/INDEPENDENT_REVERIFICATION_CRITERIA.md). Later PRs address portions; do not silently close audit IDs without re-verification.

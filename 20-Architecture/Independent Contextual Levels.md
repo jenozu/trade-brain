@@ -8,6 +8,8 @@ tags: [mnq, live-first]
 ---
 # Independent Contextual Levels
 
+> Current status (2026-12-16): A03/A04 and combined A07 accepted synthetically at PR43 39a1fd38c4bd449e0ad5f8d20e999ef48ca2bc9b. Runtime sidecar wiring is implemented, not blocked; actual B02 freshness/calendar, B06 transport and B08 final Windows acceptance remain outstanding. Prior PR38 evidence below is historical. See [[Current System State]] and [[Master Completion Checklist]].
+
 Approved baseline verified in [sessions config](https://github.com/jenozu/trade-alerts/blob/12f9a183d0bd6485d4fa9e69c7acc7e9343a533d/config/sessions.yaml). Fixed America/New_York local intervals, half-open, converted independently to UTC for DST (London is fixed ET, not UK local). Globex trading date rolls 18:00 ET.
 
 | Pair | Window ET | Final / availability |
